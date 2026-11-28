@@ -1,6 +1,6 @@
 layout: {zmk_keyboard: eyeslash_corne}
 layers:
-  Base5:
+  Base:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - Q
   - W
@@ -45,8 +45,8 @@ layers:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:keyboard-tab$$', h: Sym}
   - {t: '$$mdi:keyboard-space$$', h: '$$mdi:mouse$$'}
-  - {t: 1× shift, h: Num}
-  - {t: '$$mdi:keyboard-return$$', h: Fn}
+  - {t: RETURN, h: Num}
+  - {t: LSHFT, h: Fn}
   - {t: '$$mdi:keyboard-space$$', h: '$$mdi:mouse$$'}
   - {t: '$$mdi:backspace$$', s: '$$mdi:backspace-reverse-outline$$', type: backspace}
   Full:
@@ -94,11 +94,11 @@ layers:
   - $$mdi:keyboard-esc$$
   - {t: Del, h: Sym}
   - {t: '$$mdi:keyboard-space$$', h: '$$mdi:mouse$$'}
-  - {t: 1× shift, h: Num}
-  - {t: '$$mdi:keyboard-return$$', h: Fn}
+  - {t: RETURN, h: Num}
+  - {t: LSHFT, h: Fn}
   - {t: '$$mdi:keyboard-space$$', h: '$$mdi:mouse$$'}
   - {t: '$$mdi:backspace$$', type: backspace}
-  ColemakDH:
+  Clmk:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - Q
   - W
@@ -143,11 +143,11 @@ layers:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:keyboard-tab$$', h: Sym}
   - {t: '$$mdi:keyboard-space$$', h: '$$mdi:mouse$$'}
-  - {t: 1× shift, h: Num}
-  - {t: '$$mdi:keyboard-return$$', h: Fn}
+  - {t: RETURN, h: Num}
+  - {t: LSHFT, h: Fn}
   - {t: '$$mdi:keyboard-space$$', h: '$$mdi:mouse$$'}
   - {t: '$$mdi:backspace$$', s: '$$mdi:backspace-reverse-outline$$', type: backspace}
-  mouse:
+  Mous:
   - {t: '$$mdi:transfer$$', type: trans}
   - Select all
   - Save
@@ -190,13 +190,13 @@ layers:
   - Ctl+$$mdi:arrow-right-bold$$
   - $$mdi:pan-right$$
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - Precise
+  - Prec
   - $$mdi:mouse-left-click-outline$$
   - $$mdi:mouse-right-click-outline$$
   - $$mdi:mouse-right-click-outline$$
   - $$mdi:mouse-left-click-outline$$
-  - Precise
-  fn:
+  - Prec
+  Fn:
   - {t: '$$mdi:transfer$$', type: trans}
   - Reopen tab
   - Close tab
@@ -242,7 +242,7 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
+  - {type: held}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   Game:
@@ -280,7 +280,7 @@ layers:
   - X
   - C
   - V
-  - {t: Base5, h: toggle}
+  - {t: Base, h: toggle}
   - $$mdi:arrow-down-bold$$
   - N
   - M
@@ -294,7 +294,7 @@ layers:
   - $$mdi:keyboard-return$$
   - $$mdi:keyboard-space$$
   - {t: '$$mdi:backspace$$', type: backspace}
-  num:
+  Num:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '`', s: '~'}
   - F7
@@ -339,7 +339,7 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
+  - {type: held}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '0', s: )}
   - {t: '$$mdi:transfer$$', type: trans}
@@ -392,7 +392,7 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: Sft+0, s: Sft+)}
   - {t: '$$mdi:transfer$$', type: trans}
-  System:
+  Sys:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - OUT USB
   - OUT TOG
@@ -410,19 +410,19 @@ layers:
   - {t: BT, h: '0'}
   - {t: BT, h: '1'}
   - {t: BT, h: '2'}
-  - {t: BT, h: '3'}
-  - {t: BT, h: '4'}
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
   - OUT USB
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - OUT BLE
   - {t: Full, h: toggle}
-  - {t: ColemakDH, h: toggle}
+  - {t: Clmk, h: toggle}
   - RGB HUD
   - RGB SAD
   - RGB BRD
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - BT CLR
+  - {t: '&do_nothing', h: '&bt_clr_once'}
   - BT PRV
   - BT NXT
   - '&studio_unlock'
@@ -432,16 +432,16 @@ layers:
   - RGB SPD
   - RGB SPI
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - $$mdi:backup-restore$$
-  - $$mdi:progress-download$$
+  - {t: '&do_nothing', h: '&reset_once'}
+  - {t: '&do_nothing', h: '&boot_once'}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
+  - {type: held}
+  - {type: held}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
-  GameFn:
+  GmFn:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '1', s: '!'}
   - {t: '2', s: '@'}
@@ -482,7 +482,7 @@ layers:
   - F12
   - $$mdi:volume-low$$
   - $$mdi:volume-high$$
-  - {t: Base5, h: toggle}
+  - {t: Base, h: toggle}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:transfer$$', type: trans}
   - $$mdi:keyboard-return$$
@@ -490,7 +490,7 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  Precise:
+  Prec:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
@@ -541,56 +541,56 @@ layers:
   - {type: held alternate}
 combos:
 - p: [1, 2]
-  k: $$mdi:keyboard-esc$$
-  l: [Base5, Full, ColemakDH]
+  k: '&tap_kp ESCAPE'
+  l: [Base, Full, Clmk]
 - p: [17, 18]
-  k: (
-  l: [Base5, Full, ColemakDH]
+  k: '&tap_kp LEFT_PARENTHESIS'
+  l: [Base, Full, Clmk]
 - p: [22, 23]
-  k: )
-  l: [Base5, Full, ColemakDH]
+  k: '&tap_kp RIGHT_PARENTHESIS'
+  l: [Base, Full, Clmk]
 - p: [32, 33]
-  k: '{'
-  l: [Base5, Full, ColemakDH]
+  k: '&tap_kp LEFT_BRACE'
+  l: [Base, Full, Clmk]
 - p: [36, 37]
-  k: '}'
-  l: [Base5, Full, ColemakDH]
+  k: '&tap_kp RIGHT_BRACE'
+  l: [Base, Full, Clmk]
 - p: [4, 5]
-  k: {t: '[', s: '{'}
-  l: [Base5, Full, ColemakDH]
+  k: '&tap_kp LEFT_BRACKET'
+  l: [Base, Full, Clmk]
 - p: [7, 8]
-  k: {t: ']', s: '}'}
-  l: [Base5, Full, ColemakDH]
+  k: '&tap_kp RIGHT_BRACKET'
+  l: [Base, Full, Clmk]
 - p: [39, 40]
   k: {h: \, s: '|'}
-  l: [Base5, Full, ColemakDH]
+  l: [Base, Full, Clmk]
 - p: [38, 39]
-  k: '|'
-  l: [Base5, Full, ColemakDH]
+  k: '&tap_kp PIPE'
+  l: [Base, Full, Clmk]
 - p: [10, 11]
   k: {t: '''', h: '"'}
-  l: [Base5, Full, ColemakDH]
+  l: [Base, Full, Clmk]
 - p: [14, 15]
   k: $$mdi:apple-keyboard-control$$
-  l: [Base5, Full, ColemakDH]
+  l: [Base, Full, Clmk]
 - p: [15, 16]
   k: '&td0'
-  l: [Base5, Full, ColemakDH]
+  l: [Base, Full, Clmk]
 - p: [16, 17]
   k: $$mdi:apple-keyboard-option$$
-  l: [Base5, Full, ColemakDH]
+  l: [Base, Full, Clmk]
 - p: [14, 17]
   k: LEFT WIN
-  l: [Base5, Full, ColemakDH]
+  l: [Base, Full, Clmk]
 - p: [24, 25]
   k: '&td0'
-  l: [Base5, Full, ColemakDH]
+  l: [Base, Full, Clmk]
 - p: [25, 26]
   k: $$mdi:apple-keyboard-control$$
-  l: [Base5, Full, ColemakDH]
+  l: [Base, Full, Clmk]
 - p: [23, 24]
   k: $$mdi:apple-keyboard-option$$
-  l: [Base5, Full, ColemakDH]
+  l: [Base, Full, Clmk]
 - p: [23, 26]
   k: LEFT WIN
-  l: [Base5, Full, ColemakDH]
+  l: [Base, Full, Clmk]
