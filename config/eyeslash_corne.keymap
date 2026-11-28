@@ -108,17 +108,77 @@
         };
 
         // Hold-for-symbol on comma, period, slash, semicolon and the quote combo. Prefers the tap
-        // and ignores holds while typing fast, so quick rolls stay plain commas and periods
+        // and ignores holds while typing fast, so quick rolls stay plain commas and periods.
+        // The hold sends the symbol once (tap_kp), so holding longer never repeats it
         ht_sym: ht_sym {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
             require-prior-idle-ms = <150>;
-            bindings = <&kp>, <&kp>;
+            bindings = <&tap_kp>, <&kp>;
         };
 
-        // Left inner thumb: hold = Num layer, tap = one-shot Shift (capitalizes the next key)
+        // Sends a key once, as a quick tap, however long the key or combo is held.
+        // Used by the symbol combos and the symbol holds so they never auto-repeat
+        tap_kp: tap_kp {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings = <&macro_param_1to1>, <&macro_tap &kp MACRO_PLACEHOLDER>;
+        };
+
+        // Safety holds for the System layer. A tap does nothing; holding for 1.5 seconds runs the action.
+        // Protects against clearing a Bluetooth pairing, resetting or entering the bootloader by accident
+        bt_clr_once: bt_clr_once {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings = <&bt BT_CLR>;
+        };
+
+        reset_once: reset_once {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings = <&sys_reset>;
+        };
+
+        boot_once: boot_once {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings = <&bootloader>;
+        };
+
+        do_nothing: do_nothing {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings = <&none>;
+        };
+
+        hold_bt_clr: hold_bt_clr {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <1500>;
+            bindings = <&bt_clr_once>, <&do_nothing>;
+        };
+
+        hold_reset: hold_reset {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <1500>;
+            bindings = <&reset_once>, <&do_nothing>;
+        };
+
+        hold_boot: hold_boot {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <1500>;
+            bindings = <&boot_once>, <&do_nothing>;
+        };
+
+        // Right inner thumb: hold = Fn layer, tap = one-shot Shift (capitalizes the next key).
+        // Swapped with Enter on Nov 28 to match the ZMK Studio change: Enter is now the left inner thumb
         ht_num_sk: ht_num_sk {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -165,67 +225,68 @@
         };
     };
 
+    // Symbol combos use tap_kp, so holding a combo a little long sends one symbol instead of repeating
     combos {
         compatible = "zmk,combos";
 
         combo_esc {
-            bindings = <&kp ESCAPE>;
+            bindings = <&tap_kp ESCAPE>;
             key-positions = <1 2>;
             layers = <BASE FULL CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_leftLP {
-            bindings = <&kp LEFT_PARENTHESIS>;
+            bindings = <&tap_kp LEFT_PARENTHESIS>;
             key-positions = <17 18>;
             layers = <BASE FULL CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_rightPT {
-            bindings = <&kp RIGHT_PARENTHESIS>;
+            bindings = <&tap_kp RIGHT_PARENTHESIS>;
             key-positions = <22 23>;
             layers = <BASE FULL CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_leftBR {
-            bindings = <&kp LEFT_BRACE>;
+            bindings = <&tap_kp LEFT_BRACE>;
             key-positions = <32 33>;
             layers = <BASE FULL CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_rightBR {
-            bindings = <&kp RIGHT_BRACE>;
+            bindings = <&tap_kp RIGHT_BRACE>;
             key-positions = <36 37>;
             layers = <BASE FULL CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_leftBT {
-            bindings = <&kp LEFT_BRACKET>;
+            bindings = <&tap_kp LEFT_BRACKET>;
             key-positions = <4 5>;
             layers = <BASE FULL CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_rightBT {
-            bindings = <&kp RIGHT_BRACKET>;
+            bindings = <&tap_kp RIGHT_BRACKET>;
             key-positions = <7 8>;
             layers = <BASE FULL CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_backslash {
-            bindings = <&kp BACKSLASH>;
+            bindings = <&tap_kp BACKSLASH>;
             key-positions = <39 40>;
             layers = <BASE FULL CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_pipe {
-            bindings = <&kp PIPE>;
+            bindings = <&tap_kp PIPE>;
             key-positions = <38 39>;
             layers = <BASE FULL CDH>;
             require-prior-idle-ms = <150>;
@@ -287,19 +348,21 @@
         };
     };
 
+    // Layer names are 4 letters or fewer: the phone app receives only the first 4,
+    // so the app, the nice!view screens, ZMK Studio and keymap-drawer all show the same name
     keymap {
         compatible = "zmk,keymap";
 
         base5_layer {
-            display-name = "Base5";
+            display-name = "Base";
             bindings = <
 &none  &kp Q  &kp W  &kp E  &kp R  &kp T               &kp UP                  &kp Y  &kp U  &kp I                    &kp O                        &kp P                   &none
 &none  &hml LGUI A  &hml LALT S  &hml LSHFT D  &hml LCTRL F  &kp G    &kp LEFT   &kp ENTER  &kp RIGHT    &kp H  &hmr RCTRL J  &hmr RSHFT K  &hmr LALT L  &hmr LGUI SEMI      &none
 &none  &kp Z  &kp X  &kp C  &kp V  &kp B    &kp C_PP              &kp DOWN     &kp N  &kp M  &ht_sym LESS_THAN COMMA  &ht_sym GREATER_THAN PERIOD  &ht_sym QUESTION SLASH  &none
-                     &lt SYM TAB  &lt MOUSE SPACE  &ht_num_sk NUM LSHFT      &lt FN RETURN  &lt MOUSE SPACE  &back_del
+                     &lt SYM TAB  &lt MOUSE SPACE  &lt NUM RETURN      &ht_num_sk FN LSHFT  &lt MOUSE SPACE  &back_del
             >;
 
-            sensor-bindings = <&inc_dec_kp DOWN UP>;
+            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
 
         full_layer {
@@ -308,26 +371,26 @@
 &kp TAB           &kp Q  &kp W  &kp E  &kp R  &kp T               &kp UP                  &kp Y  &kp U  &kp I                    &kp O                        &kp P                   &back_del
 &td0              &hml LGUI A  &hml LALT S  &hml LSHFT D  &hml LCTRL F  &kp G    &kp LEFT   &kp ENTER  &kp RIGHT    &kp H  &hmr RCTRL J  &hmr RSHFT K  &hmr LALT L  &hmr LGUI SEMI      &ht_sym DOUBLE_QUOTES APOS
 &kp LEFT_CONTROL  &kp Z  &kp X  &kp C  &kp V  &kp B    &to GAME              &kp DOWN     &kp N  &kp M  &ht_sym LESS_THAN COMMA  &ht_sym GREATER_THAN PERIOD  &ht_sym QUESTION SLASH  &kp ESCAPE
-                                &lt SYM DELETE  &lt MOUSE SPACE  &ht_num_sk NUM LSHFT      &lt FN RETURN  &lt MOUSE SPACE  &kp BACKSPACE
+                                &lt SYM DELETE  &lt MOUSE SPACE  &lt NUM RETURN      &ht_num_sk FN LSHFT  &lt MOUSE SPACE  &kp BACKSPACE
             >;
 
-            sensor-bindings = <&inc_dec_kp DOWN UP>;
+            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
 
         colemak_dh_layer {
-            display-name = "ColemakDH";
+            display-name = "Clmk";
             bindings = <
 &none  &kp Q  &kp W  &kp F  &kp P  &kp B               &kp UP                  &kp J  &kp L  &kp U                    &kp Y                        &ht_sym COLON SEMI      &none
 &none  &hml LGUI A  &hml LALT R  &hml LSHFT S  &hml LCTRL T  &kp G    &kp LEFT   &kp ENTER  &kp RIGHT    &kp M  &hmr RCTRL N  &hmr RSHFT E  &hmr LALT I  &hmr LGUI O                   &none
 &none  &kp Z  &kp X  &kp C  &kp D  &kp V    &kp C_PP              &kp DOWN     &kp K  &kp H  &ht_sym LESS_THAN COMMA  &ht_sym GREATER_THAN PERIOD  &ht_sym QUESTION SLASH  &none
-                     &lt SYM TAB  &lt MOUSE SPACE  &ht_num_sk NUM LSHFT      &lt FN RETURN  &lt MOUSE SPACE  &back_del
+                     &lt SYM TAB  &lt MOUSE SPACE  &lt NUM RETURN      &ht_num_sk FN LSHFT  &lt MOUSE SPACE  &back_del
             >;
 
-            sensor-bindings = <&inc_dec_kp DOWN UP>;
+            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
 
         mouse_layer {
-            display-name = "mouse";
+            display-name = "Mous";
             bindings = <
 &trans  &kp LC(A)  &kp LC(S)  &kp LC(F)  &kp LC(FSLH)  &kp LG(LS(S))                     &msc SCRL_UP                        &kp LC(UP)      &mkp MB4        &mmv MOVE_UP    &mkp MB5         &msc SCRL_UP     &trans
 &trans  &kp LGUI   &kp LALT   &kp LSHFT  &kp LCTRL     &kp LC(D)        &msc SCRL_LEFT   &mkp MCLK        &msc SCRL_RIGHT    &kp LC(DOWN)    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &msc SCRL_DOWN   &none
@@ -335,11 +398,11 @@
                               &mo PREC  &mkp LCLK  &mkp RCLK      &mkp RCLK  &mkp LCLK  &mo PREC
             >;
 
-            sensor-bindings = <&scroll_encoder>;
+            sensor-bindings = <&inc_dec_kp LC(EQUAL) LC(MINUS)>;  // zoom in and out
         };
 
         fn_layer {
-            display-name = "fn";
+            display-name = "Fn";
             bindings = <
 &trans  &kp LC(LS(T))  &kp LC(W)  &kp LC(LS(TAB))  &kp LC(TAB)  &kp LC(T)                           &kp PG_UP                           &kp PG_UP   &kp HOME  &kp UP      &kp END     &kp C_VOL_UP  &trans
 &trans  &kp LGUI       &kp LALT   &kp LSHFT        &kp LCTRL    &kp LC(LA(TAB))    &kp LC(LS(TAB))  &kp ENTER        &kp LC(TAB)        &kp PG_DN   &kp LEFT  &kp DOWN    &kp RIGHT   &kp C_VOL_DN  &trans
@@ -347,7 +410,7 @@
                                   &trans  &trans  &trans      &trans  &trans  &trans
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
+            sensor-bindings = <&inc_dec_kp TAB LS(TAB)>;  // Tab and Shift Tab
         };
 
         gaming_layer {
@@ -363,7 +426,7 @@
         };
 
         numpad_layer {
-            display-name = "num";
+            display-name = "Num";
             bindings = <
 &trans  &kp GRAVE  &kp F7  &kp F8  &kp F9  &kp F12                &kp UP                    &kp LBKT   &kp N7  &kp N8  &kp N9  &kp RBKT       &kp GRAVE
 &trans  &kp APOS   &kp F4  &kp F5  &kp F6  &kp F11    &kp LEFT    &kp ENTER   &kp RIGHT     &kp EQUAL  &kp N4  &kp N5  &kp N6  &kp COLON      &trans
@@ -386,12 +449,14 @@
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
 
+        // System layer: 3 Bluetooth profiles (A S D). Hold Z for 1.5 seconds to clear the current profile.
+        // Reset and bootloader also need a 1.5 second hold, so a stray tap does nothing
         system_layer {
-            display-name = "System";
+            display-name = "Sys";
             bindings = <
 &none  &out OUT_USB  &out OUT_TOG  &out OUT_BLE  &none           &none                         &bt BT_NXT                    &rgb_ug RGB_TOG  &rgb_ug RGB_EFF  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI  &none
-&none  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3    &bt BT_SEL 4    &out OUT_USB  &none         &out OUT_BLE    &tog FULL        &tog CDH         &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &rgb_ug RGB_BRD  &none
-&none  &bt BT_CLR    &bt BT_PRV    &bt BT_NXT    &studio_unlock  &to GAME        &none                       &bt BT_PRV      &rgb_ug RGB_SPD  &rgb_ug RGB_SPI  &none            &sys_reset       &bootloader      &none
+&none  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &none           &none           &out OUT_USB  &none         &out OUT_BLE    &tog FULL        &tog CDH         &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &rgb_ug RGB_BRD  &none
+&none  &hold_bt_clr 0 0  &bt BT_PRV    &bt BT_NXT    &studio_unlock  &to GAME        &none                       &bt BT_PRV      &rgb_ug RGB_SPD  &rgb_ug RGB_SPI  &none            &hold_reset 0 0  &hold_boot 0 0   &none
                                    &trans  &trans  &trans      &trans  &trans  &trans
             >;
 
@@ -399,7 +464,7 @@
         };
 
         game_fn_layer {
-            display-name = "GameFn";
+            display-name = "GmFn";
             bindings = <
 &none  &kp N1   &kp N2  &kp N3  &kp N4  &kp N5                  &kp C_VOL_UP                  &kp F1   &kp F2   &kp F3        &kp F4        &kp F5    &none
 &none  &kp N6   &kp N7  &kp N8  &kp N9  &kp N0    &kp C_PREV    &kp C_PP      &kp C_NEXT      &kp F6   &kp F7   &kp F8        &kp F9        &kp F10   &none
@@ -411,7 +476,7 @@
         };
 
         precise_layer {
-            display-name = "Precise";
+            display-name = "Prec";
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans                  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans          &trans  &trans  &trans  &trans  &trans  &trans
