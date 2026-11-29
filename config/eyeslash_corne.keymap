@@ -398,7 +398,7 @@
                               &mo PREC  &mkp LCLK  &mkp RCLK      &mkp RCLK  &mkp LCLK  &mo PREC
             >;
 
-            sensor-bindings = <&inc_dec_kp LC(EQUAL) LC(MINUS)>;  // zoom in and out
+            sensor-bindings = <&scroll_encoder>;  // knob scrolls the page
         };
 
         fn_layer {
@@ -434,7 +434,7 @@
                            &trans  &trans  &trans      &trans  &kp N0  &trans
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
+            sensor-bindings = <&inc_dec_kp LC(EQUAL) LC(MINUS)>;  // zoom in and out, same keys as equal and minus on this layer
         };
 
         sym_layer {
