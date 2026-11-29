@@ -122,9 +122,14 @@ The 5-way switch works on every layer without holding anything extra.
 
 ## Encoder
 
-- **Base5, Full, ColemakDH:** Down / Up arrows
-- **Mouse and Game:** scroll
-- **Fn, Num, Sym, GameFn:** volume
+Arrows live on the 5-way switch, so the knob is for everything else. Hold a thumb to change what it does:
+
+- **Base5, Full, ColemakDH (no hold):** volume
+- **Fn (hold right inner thumb):** Tab / Shift+Tab
+- **Mouse (hold Space):** scroll
+- **Num (hold left inner thumb):** zoom in / out (Ctrl+plus / Ctrl+minus), next to the = and - keys on that layer
+- **Sym, GameFn:** volume
+- **Game:** scroll
 - **System:** RGB brightness
 
 ## Dependencies
