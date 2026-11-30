@@ -49,21 +49,34 @@ parse_config:
 
   raw_binding_map:
     # Layer-taps (keymap-drawer expands the layer #defines to numbers)
-    "&lt 7 TAB":
+    # Layers: 0 Base, 1 Clmk, 2 Mous, 3 Fn, 4 Game, 5 Num, 6 Sym, 7 Sys, 8 GmFn, 9 Prec
+    "&lt 6 TAB":
       tap: $$mdi:keyboard-tab$$
       hold: Sym
-    "&lt 3 SPACE":
+    "&lt 2 SPACE":
       tap: $$mdi:keyboard-space$$
       hold: $$mdi:mouse$$
-    "&ht_num_sk 6 LSHFT":
-      tap: 1× shift
-      hold: Num
-    "&lt 4 RETURN":
+    "&lt 5 RETURN":
       tap: $$mdi:keyboard-return$$
+      hold: Num
+    "&ht_num_sk 3 LSHFT":
+      tap: 1× shift
       hold: Fn
-    "&lt 7 DELETE":
-      tap: Del
-      hold: Sym
+
+    # System layer: mode keys and connections
+    "&to 0": { tap: Base }
+    "&to 1": { tap: Clmk }
+    "&to 4": { tap: Game }
+    "&tog 2": { tap: $$mdi:mouse$$, hold: lock }
+    "&studio_unlock": Studio
+    "&bt BT_SEL 0": BT 1
+    "&bt BT_SEL 1": BT 2
+    "&bt BT_SEL 2": BT 3
+    "&bt BT_NXT": BT next
+    "&bt BT_PRV": BT prev
+    "&out OUT_USB": $$mdi:usb$$
+    "&out OUT_BLE": $$mdi:bluetooth$$
+    "&out OUT_TOG": USB BT
 
     # Shortcuts (Fn and Mouse layers)
     "&kp LC(LS(T))": Reopen tab
@@ -92,7 +105,7 @@ parse_config:
     # Game layer: hold or double-tap for GameFn
     "&td_gfn":
       tap: 2× lock
-      hold: GameFn
+      hold: GmFn
 
     # Home row mods
     "&hml LGUI A": { tap: "A", hold: Win }
@@ -118,6 +131,22 @@ parse_config:
     "&ht_sym QUESTION SLASH": { tap: "/", hold: "?" }
     "&ht_sym DOUBLE_QUOTES APOS": { tap: "'", hold: '"' }
     "&caps_word": Caps word
+
+    # Symbol combos (sent once, no repeat)
+    "&tap_kp ESCAPE": $$mdi:keyboard-esc$$
+    "&tap_kp LEFT_PARENTHESIS": "("
+    "&tap_kp RIGHT_PARENTHESIS": ")"
+    "&tap_kp LEFT_BRACE": "{"
+    "&tap_kp RIGHT_BRACE": "}"
+    "&tap_kp LEFT_BRACKET": "["
+    "&tap_kp RIGHT_BRACKET": "]"
+    "&tap_kp BACKSLASH": '\'
+    "&tap_kp PIPE": "|"
+
+    # System layer safety holds (hold 1.5 s)
+    "&hold_bt_clr 0 0": { tap: BT clear, hold: hold 1.5s }
+    "&hold_reset 0 0": { tap: $$mdi:backup-restore$$, hold: hold 1.5s }
+    "&hold_boot 0 0": { tap: $$mdi:progress-download$$, hold: hold 1.5s }
 
     # Mod-morph
     "&back_del":

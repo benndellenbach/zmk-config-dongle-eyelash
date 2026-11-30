@@ -29,25 +29,42 @@ Builds run from the **Actions** tab (Build ZMK firmware → Run workflow). Downl
 3. Copy the firmware file. The drive disconnects on its own when it's done.
 4. Do the dongle and both halves, then plug the dongle in and turn the halves on. They pair with the dongle automatically.
 
-After changing layers, use **Restore Stock Settings** in ZMK Studio so saved Studio edits don't override the new keymap.
+Flashing a reset file clears Bluetooth pairings and any changes made in ZMK Studio.
+
+The keymap lives on the dongle, so a keymap-only change needs just the dongle reflashed. After changing layers, use **Restore Stock Settings** in ZMK Studio so saved Studio edits don't override the new keymap.
 
 ## Layers
 
 | # | Layer | How to reach it |
 |---|---|---|
-| 0 | Base5 | Default: 5-column QWERTY |
-| 1 | Full | System + H toggles the original 6-column layout |
-| 2 | ColemakDH | System + J toggles Colemak-DH |
-| 3 | Mouse | Hold either Space; clicks on both thumb clusters (inner = right click, middle = left click); T = Snipping Tool (Win+Shift+S) |
-| 4 | Fn | Hold right inner thumb (Return): WASD-style arrows, paging, media; browser and editor navigation on the left |
-| 5 | Game | System + B; centre key returns to Base |
-| 6 | Num | Hold left inner thumb (tap = one-shot Shift) |
-| 7 | Sym | Hold left outer thumb (Tab): coding symbols on the left, shifted numbers on the right |
-| 8 | System | Hold Num + Fn together: Bluetooth, USB/BLE output, RGB, Studio unlock (V), reset |
-| 9 | GameFn | Game's left outer thumb: hold to use, or double-tap to lock on (double-tap again to unlock): number row, F-keys |
-| 10 | Precise | Mouse layer, either outer thumb: slow cursor |
+| 0 | Base | Default: 5-column QWERTY. System + H comes back here |
+| 1 | Clmk | System + J switches to Colemak-DH (System + H for QWERTY) |
+| 2 | Mous | Hold either Space; clicks on both thumb clusters (inner = right click, middle = left click); T = Snipping Tool (Win+Shift+S); knob scrolls. **Lock:** press both Spaces together (or System + L); press both left clicks together to unlock |
+| 3 | Fn | Hold right inner thumb (tap = one-shot Shift): WASD-style arrows, paging, media; browser and editor navigation on the left; knob = Tab / Shift+Tab |
+| 4 | Game | System + K; centre key returns to Base |
+| 5 | Num | Hold left inner thumb (tap = Enter); knob zooms |
+| 6 | Sym | Hold left outer thumb (Tab): coding symbols on the left, shifted numbers on the right |
+| 7 | Sys | Hold Num + Fn together. See below |
+| 8 | GmFn | Game's left outer thumb: hold to use, or double-tap to lock on (double-tap again to unlock): number row, F-keys |
+| 9 | Prec | Mouse layer, either outer thumb: slow cursor |
 
-Game and GameFn use plain keys and `&mo` only, because hold-taps misbehave in most games.
+Layer names are 4 letters or fewer, because the Tandem phone app receives only the first 4 letters; the app, the screens, ZMK Studio and the keymap picture all show the same names.
+
+Game and GmFn use plain keys and `&mo` only, because hold-taps misbehave in most games.
+
+## System layer
+
+Hold both inner thumbs (Num + Fn). Connections on the left hand, modes on the right.
+
+| | Left hand | Right hand |
+|---|---|---|
+| Top | Q USB, W swap USB / Bluetooth, E Bluetooth | RGB on/off, effect, hue, saturation, speed (Y U I O P) |
+| Home | A S D = Bluetooth profiles 1, 2, 3 | H Base, J Colemak, K Game, L Mouse lock |
+| Bottom | Z clear current profile (hold 1.5 s), V Studio unlock | `.` reset, `/` bootloader (hold 1.5 s each) |
+
+- Base, Colemak and Game switch to that layer, so a key always does the same thing. Mouse lock turns the Mouse layer on or off.
+- 5-way switch: up / down = next / previous Bluetooth profile, left / right = USB / Bluetooth output.
+- Knob: RGB brightness.
 
 ## Shortcuts (Windows)
 
@@ -71,7 +88,7 @@ G: app switcher (Ctrl+Alt+Tab; pick with the Fn arrows, Enter to open)
 
 G: next match / add cursor (Ctrl+D). Bottom row: Undo, Cut, Copy, Paste, Redo.
 
-## Home row mods (Base5, Full and ColemakDH)
+## Home row mods (Base and Clmk)
 
 Hold a home row key for a modifier, tap it for the letter. Same order as the Fn and Mouse layers.
 
@@ -82,10 +99,11 @@ Hold a home row key for a modifier, tap it for the letter. Same order as the Fn 
 
 Timeless settings: a hold only becomes a modifier when the next key is on the other hand (or a thumb, the knob push or the 5-way switch), and never right after typing. Same-hand shortcuts like Ctrl+A use the opposite hand's mod, or the Mouse and Fn layer mods. Tap then hold quickly to repeat a letter.
 
-On QWERTY layers the `;` key no longer holds for `:`. Use Num or Sym (right pinky, home row) for `:`.
+On QWERTY the `;` key doesn't hold for `:`. Use Num or Sym (right pinky, home row) for `:`.
 
-## Combos (Base5, Full and ColemakDH only)
+## Combos (Base and Clmk only)
 
+- **Mouse lock:** both Spaces together (on the Mouse layer, both left clicks together unlocks)
 - **Mod combos (kept for the transition):** A+S Ctrl, S+D Shift (double-tap for Caps Word), D+F Alt, A+F GUI; L+; Ctrl, K+L Shift, J+K Alt, J+; GUI
 - **Esc:** Q+W
 - **Brackets:** F+G `(`, H+J `)`, R+T `[`, Y+U `]`, V+B `{`, N+M `}`
@@ -93,9 +111,10 @@ On QWERTY layers the `;` key no longer holds for `:`. Use Num or Sym (right pink
 
 ## Typing helpers
 
-- **One-shot Shift:** tap the left inner thumb, then the next key comes out shifted. Hold the same key for Num.
+- **One-shot Shift:** tap the right inner thumb, then the next key comes out shifted. Hold the same key for Fn.
+- **Enter:** tap the left inner thumb. Hold the same key for Num.
 - **Caps Word:** double-tap a Shift combo. Capitals continue until you type a space or punctuation, so `MAX_SIZE` takes one gesture.
-- **Hold for symbols:** hold `,` `.` `/` (or the O+P quote combo) for `<` `>` `?` (`"`). On ColemakDH, `;` holds for `:`. Holds are ignored while you're typing fast, so rolls never misfire.
+- **Hold for symbols:** hold `,` `.` `/` (or the O+P quote combo) for `<` `>` `?` (`"`). On Clmk, `;` holds for `:`. Holds are ignored while you're typing fast, so rolls never misfire. A hold sends the symbol once, however long you hold it, and the bracket, Esc, `\` and `|` combos do the same.
 - **Sym layer, left hand** (hold left outer thumb):
 
   ```
@@ -111,24 +130,23 @@ The 5-way switch works on every layer without holding anything extra.
 
 | Layer | Up / Down | Left / Right | Press | Knob push |
 |---|---|---|---|---|
-| Base5, ColemakDH | Arrows | Arrows | Enter | Play/Pause |
-| Full | Arrows | Arrows | Enter | Switch to Game |
+| Base, Clmk | Arrows | Arrows | Enter | Play/Pause |
 | Mouse | Scroll | Scroll sideways | Middle click | Play/Pause |
 | Fn | Page Up / Down | Previous / next tab | Enter | Mute |
 | Num, Sym | Arrows | Arrows | Enter | Mute |
 | Game | Arrows | Arrows | Enter | Back to typing |
-| GameFn | Volume up / down | Previous / next track | Play/Pause | Back to typing |
+| GmFn | Volume up / down | Previous / next track | Play/Pause | Back to typing |
 | System | Bluetooth next / previous | USB / Bluetooth output | Nothing | Nothing |
 
 ## Encoder
 
 Arrows live on the 5-way switch, so the knob is for everything else. Hold a thumb to change what it does:
 
-- **Base5, Full, ColemakDH (no hold):** volume
+- **Base, Clmk (no hold):** volume
 - **Fn (hold right inner thumb):** Tab / Shift+Tab
 - **Mouse (hold Space):** scroll
 - **Num (hold left inner thumb):** zoom in / out (Ctrl+plus / Ctrl+minus), next to the = and - keys on that layer
-- **Sym, GameFn:** volume
+- **Sym, GmFn:** volume
 - **Game:** scroll
 - **System:** RGB brightness
 
@@ -136,6 +154,7 @@ Arrows live on the 5-way switch, so the knob is for everything else. Hold a thum
 
 - ZMK v0.3
 - nice-view-gem v0.3.0 (M165437)
+- prospector-zmk-module v2.2.3 with Tandem patches, branch `tandem` of `benndellenbach/prospector-zmk-module` (status broadcast for the Tandem for ZMK phone app; dongle only)
 
 ## Credits
 

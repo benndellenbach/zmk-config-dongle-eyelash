@@ -11,16 +11,15 @@
 #include <dt-bindings/zmk/rgb.h>
 
 #define BASE 0
-#define FULL 1
-#define CDH 2
-#define MOUSE 3
-#define FN 4
-#define GAME 5
-#define NUM 6
-#define SYM 7
-#define SYS 8
-#define GFN 9
-#define PREC 10
+#define CDH 1
+#define MOUSE 2
+#define FN 3
+#define GAME 4
+#define NUM 5
+#define SYM 6
+#define SYS 7
+#define GFN 8
+#define PREC 9
 
 // Key positions by hand, for the home row mods below.
 // Left hand includes the knob push (34). Right hand includes the 5-way switch (6 19 20 21 35).
@@ -232,119 +231,130 @@
         combo_esc {
             bindings = <&tap_kp ESCAPE>;
             key-positions = <1 2>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_leftLP {
             bindings = <&tap_kp LEFT_PARENTHESIS>;
             key-positions = <17 18>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_rightPT {
             bindings = <&tap_kp RIGHT_PARENTHESIS>;
             key-positions = <22 23>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_leftBR {
             bindings = <&tap_kp LEFT_BRACE>;
             key-positions = <32 33>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_rightBR {
             bindings = <&tap_kp RIGHT_BRACE>;
             key-positions = <36 37>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_leftBT {
             bindings = <&tap_kp LEFT_BRACKET>;
             key-positions = <4 5>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_rightBT {
             bindings = <&tap_kp RIGHT_BRACKET>;
             key-positions = <7 8>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_backslash {
             bindings = <&tap_kp BACKSLASH>;
             key-positions = <39 40>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_pipe {
             bindings = <&tap_kp PIPE>;
             key-positions = <38 39>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
             require-prior-idle-ms = <150>;
         };
 
         combo_quote {
             bindings = <&ht_sym DOUBLE_QUOTES APOS>;
             key-positions = <10 11>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
+            require-prior-idle-ms = <150>;
+        };
+
+        // Mouse lock: press both middle thumbs (the two Space keys) together to keep the Mouse layer on.
+        // On the Mouse layer those keys are both left click; press them together again to unlock.
+        // Short timeout and prior idle, so typing and holding one Space while clicking with the other never trigger it
+        combo_mouse_lock {
+            bindings = <&tog MOUSE>;
+            key-positions = <43 46>;
+            layers = <BASE CDH MOUSE>;
+            timeout-ms = <40>;
             require-prior-idle-ms = <150>;
         };
 
         LeftControl {
             bindings = <&kp LCTRL>;
             key-positions = <14 15>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
         };
 
         LeftShift {
             bindings = <&td0>;
             key-positions = <15 16>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
         };
 
         LeftAlt {
             bindings = <&kp LEFT_ALT>;
             key-positions = <16 17>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
         };
 
         LeftGUI {
             bindings = <&kp LEFT_WIN>;
             key-positions = <14 17>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
         };
 
         RightShift {
             bindings = <&td0>;
             key-positions = <24 25>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
         };
 
         RightControl {
             bindings = <&kp RCTRL>;
             key-positions = <25 26>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
         };
 
         RightAlt {
             bindings = <&kp RIGHT_ALT>;
             key-positions = <23 24>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
         };
 
         RightGUI {
             bindings = <&kp LEFT_WIN>;
             key-positions = <23 26>;
-            layers = <BASE FULL CDH>;
+            layers = <BASE CDH>;
         };
     };
 
@@ -365,17 +375,6 @@
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
 
-        full_layer {
-            display-name = "Full";
-            bindings = <
-&kp TAB           &kp Q  &kp W  &kp E  &kp R  &kp T               &kp UP                  &kp Y  &kp U  &kp I                    &kp O                        &kp P                   &back_del
-&td0              &hml LGUI A  &hml LALT S  &hml LSHFT D  &hml LCTRL F  &kp G    &kp LEFT   &kp ENTER  &kp RIGHT    &kp H  &hmr RCTRL J  &hmr RSHFT K  &hmr LALT L  &hmr LGUI SEMI      &ht_sym DOUBLE_QUOTES APOS
-&kp LEFT_CONTROL  &kp Z  &kp X  &kp C  &kp V  &kp B    &to GAME              &kp DOWN     &kp N  &kp M  &ht_sym LESS_THAN COMMA  &ht_sym GREATER_THAN PERIOD  &ht_sym QUESTION SLASH  &kp ESCAPE
-                                &lt SYM DELETE  &lt MOUSE SPACE  &lt NUM RETURN      &ht_num_sk FN LSHFT  &lt MOUSE SPACE  &kp BACKSPACE
-            >;
-
-            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
-        };
 
         colemak_dh_layer {
             display-name = "Clmk";
@@ -449,14 +448,18 @@
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
 
-        // System layer: 3 Bluetooth profiles (A S D). Hold Z for 1.5 seconds to clear the current profile.
-        // Reset and bootloader also need a 1.5 second hold, so a stray tap does nothing
+        // System layer, hold Num and Fn together. Left hand is connections, right hand is modes.
+        // Left: USB, swap and Bluetooth output on Q W E; Bluetooth profiles 1 to 3 on A S D;
+        // hold Z for 1.5 seconds to clear the current profile; V is Studio unlock.
+        // Right: RGB on the top row (brightness on the knob); Base, Colemak, Game and Mouse lock on H J K L.
+        // Base, Colemak and Game switch to that layer; Mouse lock turns the Mouse layer on or off.
+        // Reset and bootloader need a 1.5 second hold, so a stray tap does nothing
         system_layer {
             display-name = "Sys";
             bindings = <
-&none  &out OUT_USB  &out OUT_TOG  &out OUT_BLE  &none           &none                         &bt BT_NXT                    &rgb_ug RGB_TOG  &rgb_ug RGB_EFF  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI  &none
-&none  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &none           &none           &out OUT_USB  &none         &out OUT_BLE    &tog FULL        &tog CDH         &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &rgb_ug RGB_BRD  &none
-&none  &hold_bt_clr 0 0  &bt BT_PRV    &bt BT_NXT    &studio_unlock  &to GAME        &none                       &bt BT_PRV      &rgb_ug RGB_SPD  &rgb_ug RGB_SPI  &none            &hold_reset 0 0  &hold_boot 0 0   &none
+&none  &out OUT_USB      &out OUT_TOG  &out OUT_BLE  &none           &none                         &bt BT_NXT                    &rgb_ug RGB_TOG  &rgb_ug RGB_EFF  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_SPI  &none
+&none  &bt BT_SEL 0      &bt BT_SEL 1  &bt BT_SEL 2  &none           &none           &out OUT_USB  &none         &out OUT_BLE    &to BASE         &to CDH          &to GAME         &tog MOUSE       &none            &none
+&none  &hold_bt_clr 0 0  &none         &none         &studio_unlock  &none           &none                       &bt BT_PRV      &none            &none            &none            &hold_reset 0 0  &hold_boot 0 0   &none
                                    &trans  &trans  &trans      &trans  &trans  &trans
             >;
 
