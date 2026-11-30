@@ -45,59 +45,10 @@ layers:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:keyboard-tab$$', h: Sym}
   - {t: '$$mdi:keyboard-space$$', h: '$$mdi:mouse$$'}
-  - {t: RETURN, h: Num}
-  - {t: LSHFT, h: Fn}
+  - {t: '$$mdi:keyboard-return$$', h: Num}
+  - {t: 1× shift, h: Fn}
   - {t: '$$mdi:keyboard-space$$', h: '$$mdi:mouse$$'}
   - {t: '$$mdi:backspace$$', s: '$$mdi:backspace-reverse-outline$$', type: backspace}
-  Full:
-  - $$mdi:keyboard-tab$$
-  - Q
-  - W
-  - E
-  - R
-  - T
-  - $$mdi:arrow-up-bold$$
-  - Y
-  - U
-  - I
-  - O
-  - P
-  - {t: '$$mdi:backspace$$', s: '$$mdi:backspace-reverse-outline$$', type: backspace}
-  - '&td0'
-  - {t: A, h: Win}
-  - {t: S, h: Alt}
-  - {t: D, h: Shift}
-  - {t: F, h: Ctrl}
-  - G
-  - $$mdi:arrow-left-bold$$
-  - $$mdi:keyboard-return$$
-  - $$mdi:arrow-right-bold$$
-  - H
-  - {t: J, h: Ctrl}
-  - {t: K, h: Shift}
-  - {t: L, h: Alt}
-  - {t: ;, h: Win}
-  - {t: '''', h: '"'}
-  - $$mdi:apple-keyboard-control$$
-  - Z
-  - X
-  - C
-  - V
-  - B
-  - {t: Game, h: toggle}
-  - $$mdi:arrow-down-bold$$
-  - N
-  - M
-  - {t: ',', h: <}
-  - {t: ., h: '>'}
-  - {t: /, h: '?'}
-  - $$mdi:keyboard-esc$$
-  - {t: Del, h: Sym}
-  - {t: '$$mdi:keyboard-space$$', h: '$$mdi:mouse$$'}
-  - {t: RETURN, h: Num}
-  - {t: LSHFT, h: Fn}
-  - {t: '$$mdi:keyboard-space$$', h: '$$mdi:mouse$$'}
-  - {t: '$$mdi:backspace$$', type: backspace}
   Clmk:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - Q
@@ -143,8 +94,8 @@ layers:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:keyboard-tab$$', h: Sym}
   - {t: '$$mdi:keyboard-space$$', h: '$$mdi:mouse$$'}
-  - {t: RETURN, h: Num}
-  - {t: LSHFT, h: Fn}
+  - {t: '$$mdi:keyboard-return$$', h: Num}
+  - {t: 1× shift, h: Fn}
   - {t: '$$mdi:keyboard-space$$', h: '$$mdi:mouse$$'}
   - {t: '$$mdi:backspace$$', s: '$$mdi:backspace-reverse-outline$$', type: backspace}
   Mous:
@@ -242,7 +193,7 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  - {type: held}
+  - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   Game:
@@ -280,7 +231,7 @@ layers:
   - X
   - C
   - V
-  - {t: Base, h: toggle}
+  - Base
   - $$mdi:arrow-down-bold$$
   - N
   - M
@@ -288,7 +239,7 @@ layers:
   - {t: ., s: '>'}
   - {t: /, s: '?'}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - {t: 2× lock, h: GameFn}
+  - {t: 2× lock, h: GmFn}
   - $$mdi:keyboard-space$$
   - G
   - $$mdi:keyboard-return$$
@@ -339,7 +290,7 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  - {type: held}
+  - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '0', s: )}
   - {t: '$$mdi:transfer$$', type: trans}
@@ -394,51 +345,51 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   Sys:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - OUT USB
-  - OUT TOG
-  - OUT BLE
+  - $$mdi:usb$$
+  - USB BT
+  - $$mdi:bluetooth$$
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - BT NXT
+  - BT next
   - RGB TOG
   - RGB EFF
   - RGB HUI
   - RGB SAI
-  - RGB BRI
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - {t: BT, h: '0'}
-  - {t: BT, h: '1'}
-  - {t: BT, h: '2'}
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - OUT USB
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - OUT BLE
-  - {t: Full, h: toggle}
-  - {t: Clmk, h: toggle}
-  - RGB HUD
-  - RGB SAD
-  - RGB BRD
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - {t: '&do_nothing', h: '&bt_clr_once'}
-  - BT PRV
-  - BT NXT
-  - '&studio_unlock'
-  - {t: Game, h: toggle}
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - BT PRV
-  - RGB SPD
   - RGB SPI
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - {t: '&do_nothing', h: '&reset_once'}
-  - {t: '&do_nothing', h: '&boot_once'}
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - BT 1
+  - BT 2
+  - BT 3
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - $$mdi:usb$$
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - $$mdi:bluetooth$$
+  - Base
+  - Clmk
+  - Game
+  - {t: '$$mdi:mouse$$', h: lock}
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - {t: BT clear, h: hold 1.5s}
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - Studio
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - BT prev
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - {t: '$$mdi:backup-restore$$', h: hold 1.5s}
+  - {t: '$$mdi:progress-download$$', h: hold 1.5s}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  - {type: held}
-  - {type: held}
+  - {t: '$$mdi:transfer$$', type: trans}
+  - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   GmFn:
@@ -482,7 +433,7 @@ layers:
   - F12
   - $$mdi:volume-low$$
   - $$mdi:volume-high$$
-  - {t: Base, h: toggle}
+  - Base
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:transfer$$', type: trans}
   - $$mdi:keyboard-return$$
@@ -541,56 +492,59 @@ layers:
   - {type: held alternate}
 combos:
 - p: [1, 2]
-  k: '&tap_kp ESCAPE'
-  l: [Base, Full, Clmk]
+  k: $$mdi:keyboard-esc$$
+  l: [Base, Clmk]
 - p: [17, 18]
-  k: '&tap_kp LEFT_PARENTHESIS'
-  l: [Base, Full, Clmk]
+  k: (
+  l: [Base, Clmk]
 - p: [22, 23]
-  k: '&tap_kp RIGHT_PARENTHESIS'
-  l: [Base, Full, Clmk]
+  k: )
+  l: [Base, Clmk]
 - p: [32, 33]
-  k: '&tap_kp LEFT_BRACE'
-  l: [Base, Full, Clmk]
+  k: '{'
+  l: [Base, Clmk]
 - p: [36, 37]
-  k: '&tap_kp RIGHT_BRACE'
-  l: [Base, Full, Clmk]
+  k: '}'
+  l: [Base, Clmk]
 - p: [4, 5]
-  k: '&tap_kp LEFT_BRACKET'
-  l: [Base, Full, Clmk]
+  k: '['
+  l: [Base, Clmk]
 - p: [7, 8]
-  k: '&tap_kp RIGHT_BRACKET'
-  l: [Base, Full, Clmk]
+  k: ']'
+  l: [Base, Clmk]
 - p: [39, 40]
   k: {h: \, s: '|'}
-  l: [Base, Full, Clmk]
+  l: [Base, Clmk]
 - p: [38, 39]
-  k: '&tap_kp PIPE'
-  l: [Base, Full, Clmk]
+  k: '|'
+  l: [Base, Clmk]
 - p: [10, 11]
   k: {t: '''', h: '"'}
-  l: [Base, Full, Clmk]
+  l: [Base, Clmk]
+- p: [43, 46]
+  k: {t: '$$mdi:mouse$$', h: lock}
+  l: [Base, Clmk, Mous]
 - p: [14, 15]
   k: $$mdi:apple-keyboard-control$$
-  l: [Base, Full, Clmk]
+  l: [Base, Clmk]
 - p: [15, 16]
   k: '&td0'
-  l: [Base, Full, Clmk]
+  l: [Base, Clmk]
 - p: [16, 17]
   k: $$mdi:apple-keyboard-option$$
-  l: [Base, Full, Clmk]
+  l: [Base, Clmk]
 - p: [14, 17]
   k: LEFT WIN
-  l: [Base, Full, Clmk]
+  l: [Base, Clmk]
 - p: [24, 25]
   k: '&td0'
-  l: [Base, Full, Clmk]
+  l: [Base, Clmk]
 - p: [25, 26]
   k: $$mdi:apple-keyboard-control$$
-  l: [Base, Full, Clmk]
+  l: [Base, Clmk]
 - p: [23, 24]
   k: $$mdi:apple-keyboard-option$$
-  l: [Base, Full, Clmk]
+  l: [Base, Clmk]
 - p: [23, 26]
   k: LEFT WIN
-  l: [Base, Full, Clmk]
+  l: [Base, Clmk]
