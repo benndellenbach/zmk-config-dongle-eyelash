@@ -217,6 +217,10 @@ parse_config:
     SQT: { tap: "'", shifted: '"' }
     LESS_THAN: <
     LT: <
+    GREATER_THAN: '>'
+    GT: '>'
+    DOUBLE_QUOTES: '"'
+    DQT: '"'
     PERIOD: '.'
     DOT: { tap: ".", shifted: ">" }
     COMMA: { tap: ",", shifted: "<" }

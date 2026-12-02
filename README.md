@@ -43,7 +43,7 @@ The keymap lives on the dongle, so a keymap-only change needs just the dongle re
 | 3 | Fn | Hold right inner thumb (tap = one-shot Shift): WASD-style arrows, paging, media; browser and editor navigation on the left; knob = Tab / Shift+Tab |
 | 4 | Game | System + K; centre key returns to Base |
 | 5 | Num | Hold left inner thumb (tap = Enter); knob zooms |
-| 6 | Sym | Hold left outer thumb (Tab): coding symbols on the left, shifted numbers on the right |
+| 6 | Sym | Hold left outer thumb (Tab): brackets and punctuation on the left, shifted numbers on the right |
 | 7 | Sys | Hold Num + Fn together. See below |
 | 8 | GmFn | Game's left outer thumb: hold to use, or double-tap to lock on (double-tap again to unlock): number row, F-keys |
 | 9 | Prec | Mouse layer, either outer thumb: slow cursor |
@@ -115,12 +115,12 @@ On QWERTY the `;` key doesn't hold for `:`. Use Num or Sym (right pinky, home ro
 - **Enter:** tap the left inner thumb. Hold the same key for Num.
 - **Caps Word:** double-tap a Shift combo. Capitals continue until you type a space or punctuation, so `MAX_SIZE` takes one gesture.
 - **Hold for symbols:** hold `,` `.` `/` (or the O+P quote combo) for `<` `>` `?` (`"`). On Clmk, `;` holds for `:`. Holds are ignored while you're typing fast, so rolls never misfire. A hold sends the symbol once, however long you hold it, and the bracket, Esc, `\` and `|` combos do the same.
-- **Sym layer, left hand** (hold left outer thumb):
+- **Sym layer** (hold left outer thumb). The right hand is the shifted Num layer, in the same positions (7 8 9 give `&` `*` `(`, 4 5 6 give `$` `%` `^`, 1 2 3 give `!` `@` `#`, 0 gives `)`). The left hand keeps the bracket pairs stacked in the same two columns:
 
   ```
-  `  <  >  -  |
-  !  =  +  _  &
-  ~  #  $  %  ^
+  `  [  ]  \  |
+  =  (  )  -  ;
+  '  <  >  /  "
   ```
 - **Thumb repeat:** tap then hold Space, Enter or Tab to repeat it; a plain hold still opens the layer.
 
