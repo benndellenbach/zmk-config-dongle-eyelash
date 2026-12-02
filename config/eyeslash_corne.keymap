@@ -467,12 +467,14 @@
             sensor-bindings = <&inc_dec_kp LC(EQUAL) LC(MINUS)>;  // zoom in and out, same keys as equal and minus on this layer
         };
 
+        // Sym layer. Right hand is the shifted Num layer (same positions: 7 8 9 give & * and open paren, and so on).
+        // Left hand: bracket pairs stacked in the same two columns (square, round, angle), plus = - and common punctuation
         sym_layer {
             display-name = "Sym";
             bindings = <
-&trans  &kp GRAVE  &kp LESS_THAN  &kp GREATER_THAN  &kp MINUS  &kp PIPE                 &kp UP                    &kp RS(LBKT)   &kp RS(N7)  &kp RS(N8)  &kp RS(N9)  &kp RS(RBKT)       &kp RS(GRAVE)
-&trans  &kp EXCL   &kp EQUAL      &kp PLUS          &kp UNDER  &kp AMPS     &kp LEFT    &kp ENTER   &kp RIGHT     &kp RS(EQUAL)  &kp RS(N4)  &kp RS(N5)  &kp RS(N6)  &kp COLON          &trans
-&trans  &kp TILDE  &kp HASH       &kp DOLLAR        &kp PRCNT  &kp CARET    &kp C_MUTE              &kp DOWN      &kp RS(MINUS)  &kp RS(N1)  &kp RS(N2)  &kp RS(N3)  &kp RS(BACKSLASH)  &trans
+&trans  &kp GRAVE  &kp LBKT  &kp RBKT  &kp BSLH  &kp PIPE                 &kp UP                    &kp RS(LBKT)   &kp RS(N7)  &kp RS(N8)  &kp RS(N9)  &kp RS(RBKT)       &kp RS(GRAVE)
+&trans  &kp EQUAL  &kp LPAR  &kp RPAR  &kp MINUS  &kp SEMI     &kp LEFT    &kp ENTER   &kp RIGHT     &kp RS(EQUAL)  &kp RS(N4)  &kp RS(N5)  &kp RS(N6)  &kp COLON          &trans
+&trans  &kp SQT    &kp LESS_THAN  &kp GREATER_THAN  &kp FSLH  &kp DQT    &kp C_MUTE              &kp DOWN      &kp RS(MINUS)  &kp RS(N1)  &kp RS(N2)  &kp RS(N3)  &kp RS(BACKSLASH)  &trans
                                   &trans  &trans  &trans      &trans  &kp RS(N0)  &trans
             >;
 
