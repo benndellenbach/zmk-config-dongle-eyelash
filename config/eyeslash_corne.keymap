@@ -134,6 +134,29 @@
             bindings = <&bt BT_CLR>;
         };
 
+        // Tandem patch 5 (needs the fork's tandem branch): these run on the dongle, wherever
+        // the key is pressed. ZMK's own &sys_reset runs on the half you press it on, so the
+        // Sys layer reset below resets that half, never the dongle.
+        // Restart only the status broadcast for the phone app (harmless, a tap is enough)
+        bcast_restart: bcast_restart {
+            compatible = "zmk,behavior-tandem-reset";
+            #binding-cells = <0>;
+            action = <0>;
+        };
+
+        // Reset the dongle (the halves and PCs reconnect by themselves)
+        dongle_reset: dongle_reset {
+            compatible = "zmk,behavior-tandem-reset";
+            #binding-cells = <0>;
+            action = <1>;
+        };
+
+        dongle_reset_once: dongle_reset_once {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings = <&dongle_reset>;
+        };
+
         reset_once: reset_once {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
@@ -166,6 +189,14 @@
             flavor = "tap-preferred";
             tapping-term-ms = <1500>;
             bindings = <&reset_once>, <&do_nothing>;
+        };
+
+        hold_dongle_reset: hold_dongle_reset {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <1500>;
+            bindings = <&dongle_reset_once>, <&do_nothing>;
         };
 
         hold_boot: hold_boot {
@@ -450,16 +481,18 @@
 
         // System layer, hold Num and Fn together. Left hand is connections, right hand is modes.
         // Left: USB, swap and Bluetooth output on Q W E; Bluetooth profiles 1 to 3 on A S D;
-        // hold Z for 1.5 seconds to clear the current profile; V is Studio unlock.
+        // hold Z for 1.5 seconds to clear the current profile; tap X to restart the phone app broadcast;
+        // hold C for 1.5 seconds to reset the dongle; V is Studio unlock.
         // Right: RGB on the top row (brightness on the knob); Base, Colemak, Game and Mouse lock on H J K L.
         // Base, Colemak and Game switch to that layer; Mouse lock turns the Mouse layer on or off.
-        // Reset and bootloader need a 1.5 second hold, so a stray tap does nothing
+        // Reset and bootloader need a 1.5 second hold, so a stray tap does nothing.
+        // Right hand reset and bootloader act on the half you press them on (ZMK's own behaviour)
         system_layer {
             display-name = "Sys";
             bindings = <
 &none  &out OUT_USB      &out OUT_TOG  &out OUT_BLE  &none           &none                         &bt BT_NXT                    &rgb_ug RGB_TOG  &rgb_ug RGB_EFF  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_SPI  &none
 &none  &bt BT_SEL 0      &bt BT_SEL 1  &bt BT_SEL 2  &none           &none           &out OUT_USB  &none         &out OUT_BLE    &to BASE         &to CDH          &to GAME         &tog MOUSE       &none            &none
-&none  &hold_bt_clr 0 0  &none         &none         &studio_unlock  &none           &none                       &bt BT_PRV      &none            &none            &none            &hold_reset 0 0  &hold_boot 0 0   &none
+&none  &hold_bt_clr 0 0  &bcast_restart  &hold_dongle_reset 0 0  &studio_unlock  &none           &none                       &bt BT_PRV      &none            &none            &none            &hold_reset 0 0  &hold_boot 0 0   &none
                                    &trans  &trans  &trans      &trans  &trans  &trans
             >;
 

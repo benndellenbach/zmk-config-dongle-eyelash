@@ -147,6 +147,8 @@ parse_config:
     "&hold_bt_clr 0 0": { tap: BT clear, hold: hold 1.5s }
     "&hold_reset 0 0": { tap: $$mdi:backup-restore$$, hold: hold 1.5s }
     "&hold_boot 0 0": { tap: $$mdi:progress-download$$, hold: hold 1.5s }
+    "&bcast_restart": { tap: $$mdi:broadcast$$, hold: app }
+    "&hold_dongle_reset 0 0": { tap: $$mdi:usb-flash-drive$$, hold: dongle 1.5s }
 
     # Mod-morph
     "&back_del":
