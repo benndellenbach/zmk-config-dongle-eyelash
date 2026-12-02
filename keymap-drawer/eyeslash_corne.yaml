@@ -297,9 +297,9 @@ layers:
   Sym:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '`', s: '~'}
-  - <
-  - GREATER THAN
-  - {t: '-', s: _}
+  - {t: '[', s: '{'}
+  - {t: ']', s: '}'}
+  - {t: \, s: '|'}
   - '|'
   - $$mdi:arrow-up-bold$$
   - {t: 'Sft+[', s: 'Sft+{'}
@@ -309,11 +309,11 @@ layers:
   - {t: 'Sft+]', s: 'Sft+}'}
   - {t: Sft+`, s: Sft+~}
   - {t: '$$mdi:transfer$$', type: trans}
-  - '!'
   - {t: '=', s: +}
-  - +
-  - _
-  - '&'
+  - (
+  - )
+  - {t: '-', s: _}
+  - {t: ;, s: ':'}
   - $$mdi:arrow-left-bold$$
   - $$mdi:keyboard-return$$
   - $$mdi:arrow-right-bold$$
@@ -324,11 +324,11 @@ layers:
   - COLON
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  - '~'
-  - '#'
-  - $
-  - '%'
-  - ^
+  - {t: '''', s: '"'}
+  - <
+  - '>'
+  - {t: /, s: '?'}
+  - '"'
   - $$mdi:volume-off$$
   - $$mdi:arrow-down-bold$$
   - {t: Sft+-, s: Sft+_}
