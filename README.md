@@ -111,7 +111,7 @@ On QWERTY the `;` key doesn't hold for `:`. Use Num or Sym (right pinky, home ro
 
 ## Typing helpers
 
-- **One-shot Shift:** tap the right inner thumb, then the next key comes out shifted. Hold the same key for Fn.
+- **One-shot Shift:** tap the right inner thumb, then the next key comes out shifted. Shift lets go as soon as that key goes down, so fast typing only capitalizes one letter. Hold the same key for Fn.
 - **Enter:** tap the left inner thumb. Hold the same key for Num.
 - **Caps Word:** double-tap a Shift combo. Capitals continue until you type a space or punctuation, so `MAX_SIZE` takes one gesture.
 - **Hold for symbols:** hold `,` `.` `/` (or the O+P quote combo) for `<` `>` `?` (`"`). On Clmk, `;` holds for `:`. Holds are ignored while you're typing fast, so rolls never misfire. A hold sends the symbol once, however long you hold it, and the bracket, Esc, `\` and `|` combos do the same.

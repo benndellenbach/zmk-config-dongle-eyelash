@@ -41,6 +41,12 @@
 // Tap then hold a thumb key to repeat its tap (Space, Enter, Tab) instead of opening its layer
 &lt { quick-tap-ms = <175>; };
 
+// One-shot Shift (right inner thumb tap). Quick release lets go of Shift as soon as the next key goes down,
+// so a fast roll only capitalizes the first letter. Without it, Shift stays on until that key is released
+&sk {
+    quick-release;
+};
+
 &msc {
     acceleration-exponent = <1>;
     time-to-max-speed-ms = <350>;
