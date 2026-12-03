@@ -130,6 +130,7 @@ parse_config:
     "&ht_sym GREATER_THAN PERIOD": { tap: ".", hold: ">" }
     "&ht_sym QUESTION SLASH": { tap: "/", hold: "?" }
     "&ht_sym DOUBLE_QUOTES APOS": { tap: "'", hold: '"' }
+    "&ht_sym LG(V) LC(V)": { tap: Paste, hold: Clipboard }   # Mouse layer paste key
     "&caps_word": Caps word
 
     # Symbol combos (sent once, no repeat)
@@ -148,6 +149,7 @@ parse_config:
     "&hold_reset 0 0": { tap: $$mdi:backup-restore$$, hold: hold 1.5s }
     "&hold_boot 0 0": { tap: $$mdi:progress-download$$, hold: hold 1.5s }
     "&bcast_restart": { tap: $$mdi:broadcast$$, hold: app }
+    "&sleep_pc": $$mdi:power-sleep$$
     "&hold_dongle_reset 0 0": { tap: $$mdi:usb-flash-drive$$, hold: dongle 1.5s }
 
     # Mod-morph

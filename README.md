@@ -60,7 +60,7 @@ Hold both inner thumbs (Num + Fn). Connections on the left hand, modes on the ri
 |---|---|---|
 | Top | Q USB, W swap USB / Bluetooth, E Bluetooth | RGB on/off, effect, hue, saturation, speed (Y U I O P) |
 | Home | A S D = Bluetooth profiles 1, 2, 3 | H Base, J Colemak, K Game, L Mouse lock |
-| Bottom | Z clear current profile (hold 1.5 s), V Studio unlock | `.` reset, `/` bootloader (hold 1.5 s each) |
+| Bottom | Z clear current profile (hold 1.5 s), V Studio unlock | `,` sleep the PC (Win+X, U, S; Windows only, tap), `.` reset, `/` bootloader (hold 1.5 s each) |
 
 - Base, Colemak and Game switch to that layer, so a key always does the same thing. Mouse lock turns the Mouse layer on or off.
 - 5-way switch: up / down = next / previous Bluetooth profile, left / right = USB / Bluetooth output.
@@ -87,6 +87,8 @@ G: app switcher (Ctrl+Alt+Tab; pick with the Fn arrows, Enter to open)
 | Select all (Ctrl+A) | Save (Ctrl+S) | Find (Ctrl+F) | Toggle comment (Ctrl+/) | Snip (Win+Shift+S) |
 
 G: next match / add cursor (Ctrl+D). Bottom row: Undo, Cut, Copy, Paste, Redo.
+
+**Paste key (V):** tap = Ctrl+V, hold = clipboard history (Win+V), Shift (D) + tap = paste without formatting (Ctrl+Shift+V).
 
 ## Home row mods (Base and Clmk)
 
