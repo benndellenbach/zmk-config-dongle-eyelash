@@ -131,7 +131,7 @@ layers:
   - Undo
   - Cut
   - Copy
-  - Paste
+  - {t: Paste, h: Clipboard}
   - Redo
   - {t: '$$mdi:transfer$$', type: trans}
   - $$mdi:pan-down$$
@@ -382,7 +382,7 @@ layers:
   - BT prev
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - $$mdi:power-sleep$$
   - {t: '$$mdi:backup-restore$$', h: hold 1.5s}
   - {t: '$$mdi:progress-download$$', h: hold 1.5s}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
