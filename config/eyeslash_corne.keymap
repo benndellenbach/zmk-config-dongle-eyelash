@@ -505,6 +505,7 @@
         // Right: RGB on the top row (brightness on the knob); Base, Colemak, Game and Mouse lock on H J K L.
         // Base, Colemak and Game switch to that layer; Mouse lock turns the Mouse layer on or off.
         // The comma key sleeps the PC (Win+X, U, S; Windows only), next to reset and bootloader.
+        // N and M are temporary sleep key tests: N sends the consumer Sleep key, M the keyboard Sleep key. Keep the one that works and delete the other
         // Reset and bootloader need a 1.5 second hold, so a stray tap does nothing.
         // Right hand reset and bootloader act on the half you press them on (ZMK's own behaviour)
         system_layer {
@@ -512,7 +513,7 @@
             bindings = <
 &none  &out OUT_USB      &out OUT_TOG  &out OUT_BLE  &none           &none                         &bt BT_NXT                    &rgb_ug RGB_TOG  &rgb_ug RGB_EFF  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_SPI  &none
 &none  &bt BT_SEL 0      &bt BT_SEL 1  &bt BT_SEL 2  &none           &none           &out OUT_USB  &none         &out OUT_BLE    &to BASE         &to CDH          &to GAME         &tog MOUSE       &none            &none
-&none  &hold_bt_clr 0 0  &bcast_restart  &hold_dongle_reset 0 0  &studio_unlock  &none           &none                       &bt BT_PRV      &none            &none            &sleep_pc        &hold_reset 0 0  &hold_boot 0 0   &none
+&none  &hold_bt_clr 0 0  &bcast_restart  &hold_dongle_reset 0 0  &studio_unlock  &none           &none                       &bt BT_PRV      &kp C_SLEEP      &kp K_SLEEP      &sleep_pc        &hold_reset 0 0  &hold_boot 0 0   &none
                                    &trans  &trans  &trans      &trans  &trans  &trans
             >;
 
