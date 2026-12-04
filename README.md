@@ -48,7 +48,7 @@ The keymap lives on the dongle, so a keymap-only change needs just the dongle re
 | 8 | GmFn | Game's left outer thumb: hold to use, or double-tap to lock on (double-tap again to unlock): number row, F-keys |
 | 9 | Prec | Mouse layer, either outer thumb: slow cursor |
 
-Layer names are 4 letters or fewer, because the Tandem phone app receives only the first 4 letters; the app, the screens, ZMK Studio and the keymap picture all show the same names.
+Each layer has a short name (display-name, 4 letters or fewer, because the Tandem phone app receives only the first 4 letters; the screens, ZMK Studio and the app fallback show it) and a long name (label, used by the keymap picture and the app keymap import). Keep both on every layer.
 
 Game and GmFn use plain keys and `&mo` only, because hold-taps misbehave in most games.
 
