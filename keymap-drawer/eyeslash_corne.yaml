@@ -1,6 +1,6 @@
 layout: {zmk_keyboard: eyeslash_corne}
 layers:
-  Base:
+  QWERTY Typing:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - Q
   - W
@@ -49,7 +49,7 @@ layers:
   - {t: 1× shift, h: Fn}
   - {t: '$$mdi:keyboard-space$$', h: '$$mdi:mouse$$'}
   - {t: '$$mdi:backspace$$', s: '$$mdi:backspace-reverse-outline$$', type: backspace}
-  Clmk:
+  Colemak DH Typing:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - Q
   - W
@@ -98,7 +98,7 @@ layers:
   - {t: 1× shift, h: Fn}
   - {t: '$$mdi:keyboard-space$$', h: '$$mdi:mouse$$'}
   - {t: '$$mdi:backspace$$', s: '$$mdi:backspace-reverse-outline$$', type: backspace}
-  Mous:
+  Mouse and Scroll:
   - {t: '$$mdi:transfer$$', type: trans}
   - Select all
   - Save
@@ -141,13 +141,13 @@ layers:
   - Ctl+$$mdi:arrow-right-bold$$
   - $$mdi:pan-right$$
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - Prec
+  - Precision Mouse
   - $$mdi:mouse-left-click-outline$$
   - $$mdi:mouse-right-click-outline$$
   - $$mdi:mouse-right-click-outline$$
   - $$mdi:mouse-left-click-outline$$
-  - Prec
-  Fn:
+  - Precision Mouse
+  Shortcuts and Function:
   - {t: '$$mdi:transfer$$', type: trans}
   - Reopen tab
   - Close tab
@@ -196,7 +196,7 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  Game:
+  Gaming:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - $$mdi:keyboard-tab$$
   - Q
@@ -245,7 +245,7 @@ layers:
   - $$mdi:keyboard-return$$
   - $$mdi:keyboard-space$$
   - {t: '$$mdi:backspace$$', type: backspace}
-  Num:
+  Numpad and Zoom:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '`', s: '~'}
   - F7
@@ -294,7 +294,7 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '0', s: )}
   - {t: '$$mdi:transfer$$', type: trans}
-  Sym:
+  Symbols and Brackets:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '`', s: '~'}
   - {t: '[', s: '{'}
@@ -343,7 +343,7 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: Sft+0, s: Sft+)}
   - {t: '$$mdi:transfer$$', type: trans}
-  Sys:
+  System and Bluetooth:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - $$mdi:usb$$
   - USB BT
@@ -392,7 +392,7 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  GmFn:
+  Game Extras:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '1', s: '!'}
   - {t: '2', s: '@'}
@@ -441,7 +441,7 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  Prec:
+  Precision Mouse:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
@@ -493,58 +493,58 @@ layers:
 combos:
 - p: [1, 2]
   k: $$mdi:keyboard-esc$$
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [17, 18]
   k: (
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [22, 23]
   k: )
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [32, 33]
   k: '{'
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [36, 37]
   k: '}'
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [4, 5]
   k: '['
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [7, 8]
   k: ']'
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [39, 40]
   k: {h: \, s: '|'}
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [38, 39]
   k: '|'
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [10, 11]
   k: {t: '''', h: '"'}
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [43, 46]
   k: {t: '$$mdi:mouse$$', h: lock}
-  l: [Base, Clmk, Mous]
+  l: [QWERTY Typing, Colemak DH Typing, Mouse and Scroll]
 - p: [14, 15]
   k: $$mdi:apple-keyboard-control$$
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [15, 16]
   k: '&td0'
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [16, 17]
   k: $$mdi:apple-keyboard-option$$
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [14, 17]
   k: LEFT WIN
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [24, 25]
   k: '&td0'
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [25, 26]
   k: $$mdi:apple-keyboard-control$$
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [23, 24]
   k: $$mdi:apple-keyboard-option$$
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [23, 26]
   k: LEFT WIN
-  l: [Base, Clmk]
+  l: [QWERTY Typing, Colemak DH Typing]

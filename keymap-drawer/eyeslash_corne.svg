@@ -280,8 +280,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 .toggle.shifted { translate: -10px 12px; }
 .toggle.hold { translate: 13px -23px; }
 </style>
-<g transform="translate(40, 0)" class="layer-Base">
-<text x="0" y="28" class="label" id="Base">Base:</text>
+<g transform="translate(40, 0)" class="layer-QWERTY Typing">
+<text x="0" y="28" class="label" id="QWERTY-Typing">QWERTY Typing:</text>
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key none keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key none side"/>
@@ -508,9 +508,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
 <use href="#mdi:keyboard-tab" xlink:href="#mdi:keyboard-tab" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:keyboard-tab"/>
-<a href="#Sym">
-<text x="0" y="24" class="key hold layer-activator">Sym</text>
-</a></g>
+<text x="0" y="24" class="key hold">Sym</text>
+</g>
 <g transform="translate(285, 209) rotate(12.0)" class="key keypos-43">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
@@ -521,18 +520,16 @@ rect.held, rect.combo.held { fill: #ffc; }
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
 <use href="#mdi:keyboard-return" xlink:href="#mdi:keyboard-return" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:keyboard-return"/>
-<a href="#Num">
-<text x="0" y="24" class="key hold layer-activator">Num</text>
-</a></g>
+<text x="0" y="24" class="key hold">Num</text>
+</g>
 <g transform="translate(632, 224) rotate(-24.0)" class="key keypos-45">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
 <text x="0" y="-4" class="key tap">
 <tspan x="0" dy="-0.9em">1×</tspan><tspan x="0" dy="1.2em">shift</tspan>
 </text>
-<a href="#Fn">
-<text x="0" y="24" class="key hold layer-activator">Fn</text>
-</a></g>
+<text x="0" y="24" class="key hold">Fn</text>
+</g>
 <g transform="translate(695, 209) rotate(-12.0)" class="key keypos-46">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
@@ -636,8 +633,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 </g>
 </g>
 </g>
-<g transform="translate(40, 318)" class="layer-Clmk">
-<text x="0" y="28" class="label" id="Clmk">Clmk:</text>
+<g transform="translate(40, 318)" class="layer-Colemak DH Typing">
+<text x="0" y="28" class="label" id="Colemak-DH-Typing">Colemak DH Typing:</text>
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key none keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key none side"/>
@@ -865,9 +862,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
 <use href="#mdi:keyboard-tab" xlink:href="#mdi:keyboard-tab" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:keyboard-tab"/>
-<a href="#Sym">
-<text x="0" y="24" class="key hold layer-activator">Sym</text>
-</a></g>
+<text x="0" y="24" class="key hold">Sym</text>
+</g>
 <g transform="translate(285, 209) rotate(12.0)" class="key keypos-43">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
@@ -878,18 +874,16 @@ rect.held, rect.combo.held { fill: #ffc; }
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
 <use href="#mdi:keyboard-return" xlink:href="#mdi:keyboard-return" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:keyboard-return"/>
-<a href="#Num">
-<text x="0" y="24" class="key hold layer-activator">Num</text>
-</a></g>
+<text x="0" y="24" class="key hold">Num</text>
+</g>
 <g transform="translate(632, 224) rotate(-24.0)" class="key keypos-45">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
 <text x="0" y="-4" class="key tap">
 <tspan x="0" dy="-0.9em">1×</tspan><tspan x="0" dy="1.2em">shift</tspan>
 </text>
-<a href="#Fn">
-<text x="0" y="24" class="key hold layer-activator">Fn</text>
-</a></g>
+<text x="0" y="24" class="key hold">Fn</text>
+</g>
 <g transform="translate(695, 209) rotate(-12.0)" class="key keypos-46">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
@@ -993,8 +987,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 </g>
 </g>
 </g>
-<g transform="translate(40, 637)" class="layer-Mous">
-<text x="0" y="28" class="label" id="Mous">Mous:</text>
+<g transform="translate(40, 637)" class="layer-Mouse and Scroll">
+<text x="0" y="28" class="label" id="Mouse-and-Scroll">Mouse and Scroll:</text>
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key trans keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
@@ -1218,8 +1212,10 @@ rect.held, rect.combo.held { fill: #ffc; }
 <g transform="translate(224, 203)" class="key keypos-42">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<a href="#Prec">
-<text x="0" y="-4" class="key tap layer-activator">Prec</text>
+<a href="#Precision-Mouse">
+<text x="0" y="-4" class="key tap layer-activator">
+<tspan x="0" dy="-0.6em" style="font-size: 67%">Precision</tspan><tspan x="0" dy="1.2em" style="font-size: 67%">Mouse</tspan>
+</text>
 </a></g>
 <g transform="translate(285, 209) rotate(12.0)" class="key keypos-43">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
@@ -1244,8 +1240,10 @@ rect.held, rect.combo.held { fill: #ffc; }
 <g transform="translate(756, 203)" class="key keypos-47">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<a href="#Prec">
-<text x="0" y="-4" class="key tap layer-activator">Prec</text>
+<a href="#Precision-Mouse">
+<text x="0" y="-4" class="key tap layer-activator">
+<tspan x="0" dy="-0.6em" style="font-size: 67%">Precision</tspan><tspan x="0" dy="1.2em" style="font-size: 67%">Mouse</tspan>
+</text>
 </a></g>
 <g class="combo combopos-0">
 <path d="M490,209 l-186,0" class="combo"/>
@@ -1256,8 +1254,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 </g>
 </g>
 </g>
-<g transform="translate(40, 955)" class="layer-Fn">
-<text x="0" y="28" class="label" id="Fn">Fn:</text>
+<g transform="translate(40, 955)" class="layer-Shortcuts and Function">
+<text x="0" y="28" class="label" id="Shortcuts-and-Function">Shortcuts and Function:</text>
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key trans keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
@@ -1517,8 +1515,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 </g>
 </g>
 </g>
-<g transform="translate(40, 1274)" class="layer-Game">
-<text x="0" y="28" class="label" id="Game">Game:</text>
+<g transform="translate(40, 1274)" class="layer-Gaming">
+<text x="0" y="28" class="label" id="Gaming">Gaming:</text>
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key none keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key none side"/>
@@ -1694,9 +1692,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 <g transform="translate(378, 153)" class="key keypos-34">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<a href="#Base">
-<text x="0" y="-4" class="key tap layer-activator">Base</text>
-</a></g>
+<text x="0" y="-4" class="key tap">Base</text>
+</g>
 <g transform="translate(546, 153)" class="key keypos-35">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
@@ -1741,9 +1738,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 <text x="0" y="-4" class="key tap">
 <tspan x="0" dy="-0.9em">2×</tspan><tspan x="0" dy="1.2em">lock</tspan>
 </text>
-<a href="#GmFn">
-<text x="0" y="24" class="key hold layer-activator">GmFn</text>
-</a></g>
+<text x="0" y="24" class="key hold">GmFn</text>
+</g>
 <g transform="translate(285, 209) rotate(12.0)" class="key keypos-43">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
@@ -1771,8 +1767,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 </g>
 </g>
 </g>
-<g transform="translate(40, 1592)" class="layer-Num">
-<text x="0" y="28" class="label" id="Num">Num:</text>
+<g transform="translate(40, 1592)" class="layer-Numpad and Zoom">
+<text x="0" y="28" class="label" id="Numpad-and-Zoom">Numpad and Zoom:</text>
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key trans keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
@@ -2033,8 +2029,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 </g>
 </g>
 </g>
-<g transform="translate(40, 1911)" class="layer-Sym">
-<text x="0" y="28" class="label" id="Sym">Sym:</text>
+<g transform="translate(40, 1911)" class="layer-Symbols and Brackets">
+<text x="0" y="28" class="label" id="Symbols-and-Brackets">Symbols and Brackets:</text>
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key trans keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
@@ -2303,8 +2299,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 </g>
 </g>
 </g>
-<g transform="translate(40, 2229)" class="layer-Sys">
-<text x="0" y="28" class="label" id="Sys">Sys:</text>
+<g transform="translate(40, 2229)" class="layer-System and Bluetooth">
+<text x="0" y="28" class="label" id="System-and-Bluetooth">System and Bluetooth:</text>
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key none keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key none side"/>
@@ -2439,21 +2435,18 @@ rect.held, rect.combo.held { fill: #ffc; }
 <g transform="translate(672, 97)" class="key keypos-22">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<a href="#Base">
-<text x="0" y="-4" class="key tap layer-activator">Base</text>
-</a></g>
+<text x="0" y="-4" class="key tap">Base</text>
+</g>
 <g transform="translate(728, 91)" class="key keypos-23">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<a href="#Clmk">
-<text x="0" y="-4" class="key tap layer-activator">Clmk</text>
-</a></g>
+<text x="0" y="-4" class="key tap">Clmk</text>
+</g>
 <g transform="translate(784, 84)" class="key keypos-24">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<a href="#Game">
-<text x="0" y="-4" class="key tap layer-activator">Game</text>
-</a></g>
+<text x="0" y="-4" class="key tap">Game</text>
+</g>
 <g transform="translate(840, 91)" class="key keypos-25">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
@@ -2581,8 +2574,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 </g>
 </g>
 </g>
-<g transform="translate(40, 2548)" class="layer-GmFn">
-<text x="0" y="28" class="label" id="GmFn">GmFn:</text>
+<g transform="translate(40, 2548)" class="layer-Game Extras">
+<text x="0" y="28" class="label" id="Game-Extras">Game Extras:</text>
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key none keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key none side"/>
@@ -2797,9 +2790,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 <g transform="translate(896, 161)" class="key keypos-40">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<a href="#Base">
-<text x="0" y="-4" class="key tap layer-activator">Base</text>
-</a></g>
+<text x="0" y="-4" class="key tap">Base</text>
+</g>
 <g transform="translate(952, 161)" class="key none keypos-41">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key none side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key none"/>
@@ -2837,8 +2829,8 @@ rect.held, rect.combo.held { fill: #ffc; }
 </g>
 </g>
 </g>
-<g transform="translate(40, 2866)" class="layer-Prec">
-<text x="0" y="28" class="label" id="Prec">Prec:</text>
+<g transform="translate(40, 2866)" class="layer-Precision Mouse">
+<text x="0" y="28" class="label" id="Precision-Mouse">Precision Mouse:</text>
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key trans keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
