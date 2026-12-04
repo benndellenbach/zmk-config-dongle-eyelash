@@ -4,7 +4,7 @@ manifest:
           url-base: https://github.com/zmkfirmware
         - name: m165437
           url-base: https://github.com/M165437
-        # Your fork (benndellenbach/prospector-zmk-module), with the Tandem patch (reports USB or Bluetooth output).
+        # Tandem ZMK module (benndellenbach/tandem-zmk-module): fork of prospector-zmk-module with the Tandem patches.
         - name: tandem
           url-base: https://github.com/benndellenbach
     projects:
@@ -15,9 +15,11 @@ manifest:
         - name: nice-view-gem
           remote: m165437
           revision: v0.3.0
-        # Branch tandem in your fork: made from tag v2.2.3, plus the 6 line patch.
+        # Branch tandem: upstream tag v2.2.3 plus the Tandem patches (1, 2, 3, 5).
+        # The project name and path stay prospector-zmk-module so the module name and CONFIG options don't change.
         - name: prospector-zmk-module
           remote: tandem
+          repo-path: tandem-zmk-module
           revision: tandem
           path: modules/prospector-zmk-module
     self:
