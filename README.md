@@ -6,7 +6,7 @@ My [ZMK](https://github.com/zmkfirmware/zmk) configuration for an Eyelash Corne 
 
 - **Keyboard:** Eyelash Corne (nice!nano v2 halves with nice!view screens)
 - **Dongle:** Seeed XIAO BLE nRF52840, no screen, with ZMK Studio over USB
-- **ZMK:** v0.3 (pinned)
+- **ZMK:** main (Zephyr 4.1), pinned to commit 4de3133 (Nov 14, 2026). The ZMK v0.3 setup is kept on the `v0.3-backup` branch.
 
 Both halves are peripherals and the XIAO dongle is the central, which saves battery on the halves and lets the keyboard type before the OS boots.
 
@@ -154,9 +154,13 @@ Arrows live on the 5-way switch, so the knob is for everything else. Hold a thum
 
 ## Dependencies
 
-- ZMK v0.3
-- nice-view-gem v0.3.0 (M165437)
-- prospector-zmk-module v2.2.3 with Tandem patches, branch `tandem` of `benndellenbach/prospector-zmk-module` (status broadcast for the Tandem for ZMK phone app; dongle only)
+- ZMK main, pinned to 4de3133 (same commit in `config/west.yml` and `.github/workflows/build.yml`)
+- nice-view-gem main, pinned to 0a50fe2 (M165437)
+- prospector-zmk-module v2.2.3 with Tandem patches, branch `tandem-main` of `benndellenbach/prospector-zmk-module` (status broadcast for the Tandem for ZMK phone app; dongle only)
+
+## Going back to ZMK v0.3
+
+The `v0.3-backup` branch has the last v0.3 setup (module branch `tandem`). In the Actions tab, run the build workflow on that branch, then flash the reset files and the firmware as above.
 
 ## Credits
 

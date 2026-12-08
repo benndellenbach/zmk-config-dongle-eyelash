@@ -4,21 +4,25 @@ manifest:
           url-base: https://github.com/zmkfirmware
         - name: m165437
           url-base: https://github.com/M165437
-        # Your fork (benndellenbach/prospector-zmk-module), with the Tandem patch (reports USB or Bluetooth output).
+        # Your fork (benndellenbach/prospector-zmk-module), with the Tandem patches.
         - name: tandem
           url-base: https://github.com/benndellenbach
     projects:
+        # ZMK main (Zephyr 4.1), pinned to commit 4de3133 from Nov 14, 2026.
+        # Same commit as .github/workflows/build.yml. Change both together.
         - name: zmk
           remote: zmkfirmware
-          revision: v0.3
+          revision: 4de313367288aad5aeaa1243890e40dc813f7008
           import: app/west.yml
+        # nice-view-gem main branch (the ZMK main version), pinned to commit 0a50fe2 from Feb 27, 2026.
         - name: nice-view-gem
           remote: m165437
-          revision: v0.3.0
-        # Branch tandem in your fork: made from tag v2.2.3, plus the 6 line patch.
+          revision: 0a50fe209d929c916c5664c6affd0f4977c6b012
+        # Branch tandem-main in your fork: v2.2.3 plus Tandem patches 1, 2, 3, 5 and 6 for ZMK main.
+        # The tandem branch stays for ZMK v0.3 (v0.3-backup).
         - name: prospector-zmk-module
           remote: tandem
-          revision: tandem
+          revision: tandem-main
           path: modules/prospector-zmk-module
     self:
         path: config
