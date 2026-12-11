@@ -22,7 +22,7 @@ manifest:
         # The tandem branch stays for ZMK v0.3 (v0.3-backup).
         - name: prospector-zmk-module
           remote: tandem
-          revision: tandem-main
+          revision: remote-test
           path: modules/prospector-zmk-module
     self:
         path: config

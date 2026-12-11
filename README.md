@@ -58,13 +58,13 @@ Hold both inner thumbs (Num + Fn). Connections on the left hand, modes on the ri
 
 | | Left hand | Right hand |
 |---|---|---|
-| Top | Q USB, W swap USB / Bluetooth, E Bluetooth | RGB on/off, effect, hue, saturation, speed (Y U I O P) |
-| Home | A S D = Bluetooth profiles 1, 2, 3 | H Base, J Colemak, K Game, L Mouse lock |
+| Top | Q USB, W swap USB / Bluetooth, E Bluetooth | RGB on/off, effect, hue, saturation, speed (Y U I O P); hold Shift (F, left hand) to go the other way |
+| Home | A S D = Bluetooth profiles 1, 2, 3; F = Shift (reverses the RGB keys and the knob) | H Base, J Colemak, K Game, L Mouse lock |
 | Bottom | Z clear current profile (hold 1.5 s), V Studio unlock | `,` sleep the PC (Win+X, U, S; Windows only, tap), `.` reset, `/` bootloader (hold 1.5 s each) |
 
 - Base, Colemak and Game switch to that layer, so a key always does the same thing. Mouse lock turns the Mouse layer on or off.
 - 5-way switch: up / down = next / previous Bluetooth profile, left / right = USB / Bluetooth output.
-- Knob: RGB brightness.
+- Knob: RGB brightness; hold Shift (F) and turn for hue. Hue and effect wrap around, saturation, speed and brightness stop at their limits, so hold Shift and tap to come back down.
 
 ## Shortcuts (Windows)
 
@@ -150,7 +150,7 @@ Arrows live on the 5-way switch, so the knob is for everything else. Hold a thum
 - **Num (hold left inner thumb):** zoom in / out (Ctrl+plus / Ctrl+minus), next to the = and - keys on that layer
 - **Sym, GmFn:** volume
 - **Game:** scroll
-- **System:** RGB brightness
+- **System:** RGB brightness (hue with Shift held)
 
 ## Dependencies
 
