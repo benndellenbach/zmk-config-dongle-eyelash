@@ -24,7 +24,8 @@ include:
   - board: xiao_ble//zmk
     shield: eyeslash_corne_central_dongle
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DISPLAY=n
+    # Phone link: the dongle answers every connection event (ZMK default skips many to save power; the dongle is on USB power). Dongle only.
+    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DISPLAY=n -DCONFIG_BT_PERIPHERAL_PREF_LATENCY=0
     artifact-name: xiao_eyeslash_dongle
 
   - board: nice_nano//zmk
