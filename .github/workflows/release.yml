@@ -1,0 +1,50 @@
+name: Release dongle firmware
+# Run by hand from the Actions tab: builds every target (same as "Build ZMK firmware")
+# and publishes the .uf2 files as a GitHub release with the tag you type.
+# Tandem's "Update the dongle" reads the newest release from here.
+# Use the module version the dongle reports, e.g. 2.2.5, so Tandem can compare.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. 2.2.5 (the version the dongle will report)"
+        required: true
+      prerelease:
+        description: "Mark as test build (pre-release)"
+        type: boolean
+        default: true
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  build:
+    # Same commit as build.yml and config/west.yml. Change all together.
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@4de313367288aad5aeaa1243890e40dc813f7008
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download firmware
+        uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: fw
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          PRE: ${{ inputs.prerelease }}
+        run: |
+          ls -l fw
+          flags=""
+          if [ "$PRE" = "true" ]; then flags="--prerelease"; fi
+          gh release create "$TAG" fw/*.uf2 \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Firmware $TAG" \
+            --notes "Built from ${GITHUB_REF_NAME} at ${GITHUB_SHA}. Dongle: xiao_eyeslash_dongle.uf2. Halves: nano_eyeslash_left/right.uf2." \
+            $flags
