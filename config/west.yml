@@ -20,10 +20,10 @@ manifest:
           revision: 0a50fe209d929c916c5664c6affd0f4977c6b012
         # Branch tandem-main in your fork: v2.2.3 plus Tandem patches 1, 2, 3, 5 and 6 for ZMK main.
         # The tandem branch stays for ZMK v0.3 (v0.3-backup).
-        # Pinned (Dec 16): prospector fork commit 9c20fcc on branch status-own-set = remote-test plus Tandem patch 7 (status in its own advertising set). Change the hash to take a newer module.
+        # Flash test (Dec 16): prospector fork branch flash-test-224 = status-own-set reporting module version 2.2.4.
         - name: prospector-zmk-module
           remote: tandem
-          revision: 9c20fcc14482cfbd05ddaf8910baf226de119e37
+          revision: 37bd52ddabc86f0a8c4d80137ce861620291f572
           path: modules/prospector-zmk-module
     self:
         path: config
