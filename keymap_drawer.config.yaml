@@ -69,6 +69,10 @@ parse_config:
     "&to 4": { tap: Game }
     "&tog 2": { tap: $$mdi:mouse$$, hold: lock }
     "&studio_unlock": Studio
+    "&rgb_eff": { tap: Effect, shifted: back }
+    "&rgb_hue": { tap: Hue, shifted: back }
+    "&rgb_sat": { tap: Sat, shifted: back }
+    "&rgb_spd": { tap: Speed, shifted: back }
     "&bt BT_SEL 0": BT 1
     "&bt BT_SEL 1": BT 2
     "&bt BT_SEL 2": BT 3

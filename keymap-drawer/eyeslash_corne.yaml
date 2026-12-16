@@ -352,16 +352,16 @@ layers:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - BT next
   - RGB TOG
-  - RGB EFF
-  - RGB HUI
-  - RGB SAI
-  - RGB SPI
+  - {t: Effect, s: back}
+  - {t: Hue, s: back}
+  - {t: Sat, s: back}
+  - {t: Speed, s: back}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - BT 1
   - BT 2
   - BT 3
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - LSHFT
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - $$mdi:usb$$
   - {t: '$$mdi:minus-circle-outline$$', type: none}
