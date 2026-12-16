@@ -20,10 +20,10 @@ manifest:
           revision: 0a50fe209d929c916c5664c6affd0f4977c6b012
         # Branch tandem-main in your fork: v2.2.3 plus Tandem patches 1, 2, 3, 5 and 6 for ZMK main.
         # The tandem branch stays for ZMK v0.3 (v0.3-backup).
-        # Pinned (Dec 16): prospector fork commit 145d551 on branch version-225 = remote-test with Tandem patch 7, reporting 2.2.5. Change the hash to take a newer module.
+        # Pinned (Dec 16): prospector fork commit be916f3 on branch version-226 = remote-test with Tandem patch 7, reporting 2.2.6. Change the hash to take a newer module.
         - name: prospector-zmk-module
           remote: tandem
-          revision: 145d5518a0af4ac7adf98962fd5750661664a54e
+          revision: be916f350cdbe35cc7fc7bbbccf20596bd1ad963
           path: modules/prospector-zmk-module
     self:
         path: config

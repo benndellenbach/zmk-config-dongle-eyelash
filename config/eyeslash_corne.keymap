@@ -142,6 +142,50 @@
             bindings = <&macro_tap &kp LG(X)>, <&macro_wait_time 300>, <&macro_tap &kp U>, <&macro_wait_time 150>, <&macro_tap &kp S>;
         };
 
+        // RGB controls on the System layer. Each key goes forward on its own and backward while Shift is held
+        // (the F key on the System layer is Shift). Shift plus the knob changes hue instead of brightness
+        rgb_eff: rgb_eff {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_EFF>, <&rgb_ug RGB_EFR>;
+            mods = <(MOD_LSFT)>;
+        };
+
+        rgb_hue: rgb_hue {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_HUI>, <&rgb_ug RGB_HUD>;
+            mods = <(MOD_LSFT)>;
+        };
+
+        rgb_sat: rgb_sat {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_SAI>, <&rgb_ug RGB_SAD>;
+            mods = <(MOD_LSFT)>;
+        };
+
+        rgb_spd: rgb_spd {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_SPI>, <&rgb_ug RGB_SPD>;
+            mods = <(MOD_LSFT)>;
+        };
+
+        rgb_knob_up: rgb_knob_up {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_BRI>, <&rgb_ug RGB_HUI>;
+            mods = <(MOD_LSFT)>;
+        };
+
+        rgb_knob_down: rgb_knob_down {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_BRD>, <&rgb_ug RGB_HUD>;
+            mods = <(MOD_LSFT)>;
+        };
+
         // Safety holds for the System layer. A tap does nothing; holding for 1.5 seconds runs the action.
         // Protects against clearing a Bluetooth pairing, resetting or entering the bootloader by accident
         bt_clr_once: bt_clr_once {
@@ -246,7 +290,7 @@
     rgb_encoder: rgb_encoder {
         compatible = "zmk,behavior-sensor-rotate";
         #sensor-binding-cells = <0>;
-        bindings = <&rgb_ug RGB_BRI>, <&rgb_ug RGB_BRD>;
+        bindings = <&rgb_knob_up>, <&rgb_knob_down>;
     };
 
     scroll_encoder: scroll_encoder {
@@ -510,7 +554,7 @@
         // Left: USB, swap and Bluetooth output on Q W E; Bluetooth profiles 1 to 3 on A S D;
         // hold Z for 1.5 seconds to clear the current profile; tap X to restart the phone app broadcast;
         // hold C for 1.5 seconds to reset the dongle; V is Studio unlock.
-        // Right: RGB on the top row (brightness on the knob); Base, Colemak, Game and Mouse lock on H J K L.
+        // Right: RGB on the top row (brightness on the knob). Hold F (Shift) with an RGB key or the knob to go the other way (knob plus Shift is hue); Base, Colemak, Game and Mouse lock on H J K L.
         // Base, Colemak and Game switch to that layer; Mouse lock turns the Mouse layer on or off.
         // The comma key sleeps the PC (Win+X, U, S; Windows only), next to reset and bootloader.
         // Reset and bootloader need a 1.5 second hold, so a stray tap does nothing.
@@ -519,8 +563,8 @@
             display-name = "Sys";
             label = "System and Bluetooth";
             bindings = <
-&none  &out OUT_USB      &out OUT_TOG  &out OUT_BLE  &none           &none                         &bt BT_NXT                    &rgb_ug RGB_TOG  &rgb_ug RGB_EFF  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_SPI  &none
-&none  &bt BT_SEL 0      &bt BT_SEL 1  &bt BT_SEL 2  &none           &none           &out OUT_USB  &none         &out OUT_BLE    &to BASE         &to CDH          &to GAME         &tog MOUSE       &none            &none
+&none  &out OUT_USB      &out OUT_TOG  &out OUT_BLE  &none           &none                         &bt BT_NXT                    &rgb_ug RGB_TOG  &rgb_eff        &rgb_hue        &rgb_sat        &rgb_spd        &none
+&none  &bt BT_SEL 0      &bt BT_SEL 1  &bt BT_SEL 2  &kp LSHFT       &none           &out OUT_USB  &none         &out OUT_BLE    &to BASE         &to CDH          &to GAME         &tog MOUSE       &none            &none
 &none  &hold_bt_clr 0 0  &bcast_restart  &hold_dongle_reset 0 0  &studio_unlock  &none           &none                       &bt BT_PRV      &none            &none            &sleep_pc        &hold_reset 0 0  &hold_boot 0 0   &none
                                    &trans  &trans  &trans      &trans  &trans  &trans
             >;
