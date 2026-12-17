@@ -18,21 +18,21 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
-  # Dec 16: a release from main left out the layer fix. Only remote-test (or a feature branch) builds releases.
+  # Dec 17: main is the one branch (remote-test was merged into it). Releases build only from main,
+  # so a release never comes from an old or side branch (2.2.5 was built from the wrong branch).
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Not from main
+      - name: Only from main
         run: |
-          if [ "$GITHUB_REF_NAME" = "main" ]; then
-            echo "::error::Choose remote-test in 'Use workflow from'. main does not have the dongle's current config."
+          if [ "$GITHUB_REF_NAME" != "main" ]; then
+            echo "::error::Choose main in 'Use workflow from'. Releases are built only from main."
             exit 1
           fi
 
   build:
     needs: check
     # Same commit as build.yml and config/west.yml. Change all together.
-    # Lives on main too so the Run button shows; run it on remote-test.
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@4de313367288aad5aeaa1243890e40dc813f7008
 
   release:
