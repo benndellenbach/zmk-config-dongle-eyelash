@@ -1,63 +1,37 @@
 name: Release dongle firmware
-# Run by hand from the Actions tab: builds every target (same as "Build ZMK firmware")
-# and publishes the .uf2 files as a GitHub release with the tag you type.
-# Tandem's "Update the dongle" reads the newest release from here.
-# Use the module version the dongle reports, e.g. 2.2.5, so Tandem can compare.
+# Test branch dual-mode-test only. Publishes the checked files in dual-mode/firmware as a test
+# release (pre-release), so Tandem's "Update firmware" page can fetch them. Nothing is rebuilt here:
+# the left half needs an extra packing step, see dual-mode/README.md.
+# Run it by hand from the Actions tab with this branch picked in "Use workflow from".
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag, e.g. 2.2.5 (the version the dongle will report)"
+        description: "Release tag (the version the dongle reports)"
         required: true
+        default: "2.3.0"
       prerelease:
-        description: "Mark as test build (pre-release)"
+        description: "Always published as a test build from this branch"
         type: boolean
         default: true
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
 jobs:
-  # Dec 17: main is the one branch (remote-test was merged into it). Releases build only from main,
-  # so a release never comes from an old or side branch (2.2.5 was built from the wrong branch).
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Only from main
-        run: |
-          if [ "$GITHUB_REF_NAME" != "main" ]; then
-            echo "::error::Choose main in 'Use workflow from'. Releases are built only from main."
-            exit 1
-          fi
-
-  build:
-    needs: check
-    # Same commit as build.yml and config/west.yml. Change all together.
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@4de313367288aad5aeaa1243890e40dc813f7008
-
   release:
-    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - name: Download firmware
-        uses: actions/download-artifact@v4
-        with:
-          name: firmware
-          path: fw
-      - name: Publish release
+      - uses: actions/checkout@v4
+      - name: Files are the checked ones
+        run: cd dual-mode/firmware && sha256sum -c SHA256SUMS
+      - name: Publish test release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
-          PRE: ${{ inputs.prerelease }}
         run: |
-          ls -l fw
-          flags=""
-          if [ "$PRE" = "true" ]; then flags="--prerelease"; fi
-          gh release create "$TAG" fw/*.uf2 \
+          gh release create "$TAG" dual-mode/firmware/*.uf2 \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "Firmware $TAG" \
-            --notes "Built from ${GITHUB_REF_NAME} at ${GITHUB_SHA}. Dongle: xiao_eyeslash_dongle.uf2. Halves: nano_eyeslash_left/right.uf2." \
-            $flags
+            --title "Firmware $TAG (dongle switch test)" \
+            --notes-file dual-mode/firmware/NOTES.md \
+            --prerelease

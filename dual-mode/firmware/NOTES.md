@@ -1,0 +1,19 @@
+**Test build.** Checked on a computer, not yet run on a real keyboard. Eyelash only. 2.2.7 is the way back.
+
+One keyboard that runs with or without the dongle. Hold B on the System layer for 1.5 seconds to switch, or use the switch on Tandem's keyboard card (0.8.3).
+
+**Before you start:** the left half needs bootloader 0.7.0 or newer. Tandem 0.8.3 checks this and copies nothing if it is older. By hand: double tap reset, open INFO_UF2.TXT, read the first line.
+
+**First time, in this order, one board at a time**
+1. Dongle: `xiao_reset_settings`, then `xiao_eyeslash_dongle`. Unplug it.
+2. Right half: `nano_reset_right_only`, then `nano_eyeslash_right`.
+3. Left half: `nano_eyeslash_left_first_install`. Never put a reset file on the left half.
+4. Pair **Eyelash solo** with your computer and phone. Pair the phone with the dongle again.
+
+Later updates: the three plain files, pairings stay.
+
+**Dongle lost:** hold the left half's top left corner key while switching it on.
+
+Without the dongle, keep it unplugged, or the right half may join the wrong one.
+
+Built from branch dual-mode-test. Uses zmk-dual-mode (appleboblin, russwinch) and zmk-multi-dongle (kristijanribaric), both MIT.
