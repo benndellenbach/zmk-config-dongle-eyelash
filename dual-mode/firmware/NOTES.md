@@ -12,6 +12,8 @@ One keyboard that runs with or without the dongle. Hold B on the System layer fo
 
 Later updates: the three plain files, pairings stay.
 
+**New in 2.4.0:** a fourth Bluetooth slot kept for the phone, so three are free for computers. Pair it from Tandem 0.8.4: open Remote and tap Pair within 2 minutes of plugging the dongle in (or switching the left half on). The left half can now also have its keys changed live, like the dongle. The right half is the same file as 2.3.1.
+
 **New in 2.3.1:** if one part was reset or replaced and the others were not, 2.3.0 connected and showed batteries but passed no keys. The parts now notice and pair again by themselves. From 2.3.0: put the three plain files on, nothing to reset.
 
 **Dongle lost:** hold the left half's top left corner key while switching it on.

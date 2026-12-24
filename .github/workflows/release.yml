@@ -9,7 +9,7 @@ on:
       tag:
         description: "Release tag (the version the dongle reports)"
         required: true
-        default: "2.3.1"
+        default: "2.4.0"
       prerelease:
         description: "Always published as a test build from this branch"
         type: boolean

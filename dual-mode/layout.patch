@@ -1,5 +1,5 @@
 diff --git a/boards/shields/dual_mode/dual_mode_layout.dtsi b/boards/shields/dual_mode/dual_mode_layout.dtsi
-index c6d3fac..9b0be8e 100644
+index c6d3fac..2e21baf 100644
 --- a/boards/shields/dual_mode/dual_mode_layout.dtsi
 +++ b/boards/shields/dual_mode/dual_mode_layout.dtsi
 @@ -29,7 +29,7 @@
@@ -7,12 +7,12 @@ index c6d3fac..9b0be8e 100644
              reg = <DM_CENTRAL_BASE DM_CENTRAL_SIZE>;
          };
 -        peripheral_partition: partition@8c000 {
-+        peripheral_partition: partition@90000 {
++        peripheral_partition: partition@93000 {
              reg = <DM_PERIPHERAL_BASE DM_PERIPHERAL_SIZE>;
          };
          peripheral_storage_partition: partition@e4000 {
 diff --git a/include/dual_mode/layout.h b/include/dual_mode/layout.h
-index 5c4ab14..a249a8e 100644
+index 5c4ab14..acec731 100644
 --- a/include/dual_mode/layout.h
 +++ b/include/dual_mode/layout.h
 @@ -21,9 +21,9 @@
@@ -22,9 +22,9 @@ index 5c4ab14..a249a8e 100644
 -#define DM_CENTRAL_SIZE 0x63000
 -#define DM_PERIPHERAL_BASE 0x8C000
 -#define DM_PERIPHERAL_SIZE 0x58000
-+#define DM_CENTRAL_SIZE 0x67000
-+#define DM_PERIPHERAL_BASE 0x90000
-+#define DM_PERIPHERAL_SIZE 0x54000
++#define DM_CENTRAL_SIZE 0x6A000
++#define DM_PERIPHERAL_BASE 0x93000
++#define DM_PERIPHERAL_SIZE 0x51000
  #define DM_PERIPHERAL_SETTINGS_BASE 0xE4000
  #define DM_PERIPHERAL_SETTINGS_SIZE 0x8000
  /* The board's own storage_partition; the standalone image keeps using it. */
