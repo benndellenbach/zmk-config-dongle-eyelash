@@ -8,30 +8,35 @@ My [ZMK](https://github.com/zmkfirmware/zmk) configuration for an Eyelash Corne 
 - **Dongle:** Seeed XIAO BLE nRF52840, no screen, with ZMK Studio over USB
 - **ZMK:** main (Zephyr 4.1), pinned to commit 4de3133 (Nov 14, 2026). The ZMK v0.3 setup is kept on the `v0.3-backup` branch.
 
-Both halves are peripherals and the XIAO dongle is the central, which saves battery on the halves and lets the keyboard type before the OS boots.
+The keyboard runs in two modes from this one repo and one keymap (`config/eyeslash_corne.keymap`):
 
-## Build targets
+- **Dongle:** both halves are peripherals and the XIAO dongle is the central, which saves battery on the halves and lets the keyboard type before the OS boots.
+- **Bluetooth:** no dongle, the left half is the central and shows up as "Eyelash solo". A backup for when the dongle is lost or awkward.
 
-Builds run from the **Actions** tab (Build ZMK firmware → Run workflow). Download the `firmware` artifact when it finishes.
+Switch with System + B (hold 1.5 s) or in Tandem. Dongle lost: hold the top left corner key while switching the left half on. Unplug the dongle in Bluetooth mode.
+
+## Firmware files
+
+Ready to flash, in [`dual-mode/firmware`](dual-mode/firmware). The left half holds both modes and needs an extra packing step, so these are not the files from the Build action. See [`dual-mode/README.md`](dual-mode/README.md).
 
 | File | Flash to |
 |---|---|
 | `xiao_eyeslash_dongle.uf2` | XIAO dongle |
-| `nano_eyeslash_left.uf2` | Left half |
 | `nano_eyeslash_right.uf2` | Right half |
+| `nano_eyeslash_left.uf2` | Left half, updates |
+| `nano_eyeslash_left_first_install.uf2` | Left half, first time or to clear it |
 | `xiao_reset_settings.uf2` | Dongle, to clear pairings and saved settings |
-| `nano_reset_settings.uf2` | Either half, to clear pairings and saved settings |
+| `nano_reset_right_only.uf2` | Right half only, to clear it |
 
 ## Flashing
 
 1. Plug in the board, double-press its reset button, and a USB drive appears.
-2. (Optional, for a clean start) copy the matching `*_reset_settings.uf2`, wait for it to disconnect, then double-press reset again.
-3. Copy the firmware file. The drive disconnects on its own when it's done.
-4. Do the dongle and both halves, then plug the dongle in and turn the halves on. They pair with the dongle automatically.
+2. Copy the firmware file. The drive disconnects on its own when it's done.
+3. Do the dongle (then unplug it), the right half, the left half. Pairings stay.
 
-Flashing a reset file clears Bluetooth pairings and any changes made in ZMK Studio.
+**Never put a settings reset on the left half.** Use the first install file instead. It needs bootloader 0.7.0 or newer.
 
-The keymap lives on the dongle, so a keymap-only change needs just the dongle reflashed. After changing layers, use **Restore Stock Settings** in ZMK Studio so saved Studio edits don't override the new keymap.
+A keymap change needs the dongle and the left half reflashed, because each mode has its own copy. If keys were changed live in ZMK Studio, use **Restore Stock Settings** there, or the saved edits override the new keymap.
 
 ## Layers
 
@@ -60,7 +65,7 @@ Hold both inner thumbs (Num + Fn). Connections on the left hand, modes on the ri
 |---|---|---|
 | Top | Q USB, W swap USB / Bluetooth, E Bluetooth | RGB on/off, effect, hue, saturation, speed (Y U I O P); hold Shift (F, left hand) to go the other way |
 | Home | A S D = Bluetooth profiles 1, 2, 3; F = Shift (reverses the RGB keys and the knob) | H Base, J Colemak, K Game, L Mouse lock |
-| Bottom | Z clear current profile (hold 1.5 s), V Studio unlock | `,` sleep the PC (Win+X, U, S; Windows only, tap), `.` reset, `/` bootloader (hold 1.5 s each) |
+| Bottom | Z clear current profile (hold 1.5 s), V Studio unlock, B switch dongle / Bluetooth mode (hold 1.5 s) | `,` sleep the PC (Win+X, U, S; Windows only, tap), `.` reset, `/` bootloader (hold 1.5 s each) |
 
 - Base, Colemak and Game switch to that layer, so a key always does the same thing. Mouse lock turns the Mouse layer on or off.
 - 5-way switch: up / down = next / previous Bluetooth profile, left / right = USB / Bluetooth output.
