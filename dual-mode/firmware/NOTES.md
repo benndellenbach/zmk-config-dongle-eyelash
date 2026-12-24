@@ -1,6 +1,6 @@
 **Test build.** Checked on a computer, not yet run on a real keyboard. Eyelash only. 2.2.7 is the way back.
 
-One keyboard that runs with or without the dongle. Hold B on the System layer for 1.5 seconds to switch, or use the switch on Tandem's keyboard card (0.8.3).
+One keyboard that runs with or without the dongle. Hold B on the System layer for 1.5 seconds to switch, or use Tandem 0.8.6: Keyboard, Board settings.
 
 **Before you start:** the left half needs bootloader 0.7.0 or newer. Tandem 0.8.3 checks this and copies nothing if it is older. By hand: double tap reset, open INFO_UF2.TXT, read the first line.
 
@@ -11,6 +11,8 @@ One keyboard that runs with or without the dongle. Hold B on the System layer fo
 4. Pair **Eyelash solo** with your computer and phone. Pair the phone with the dongle again.
 
 Later updates: the three plain files, pairings stay.
+
+**New in 2.4.1:** pairing from Tandem (0.8.6: Keyboard, Board settings) also works for a phone that was paired before. Update the dongle and the left half; the right half is the same file as 2.4.0.
 
 **New in 2.4.0:** a fourth Bluetooth slot kept for the phone, so three are free for computers. Pair it from Tandem 0.8.4: open Remote and tap Pair within 2 minutes of plugging the dongle in (or switching the left half on). The left half can now also have its keys changed live, like the dongle. The right half is the same file as 2.3.1.
 

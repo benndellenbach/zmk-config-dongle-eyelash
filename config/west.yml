@@ -31,11 +31,11 @@ manifest:
           remote: m165437
           revision: 0a50fe209d929c916c5664c6affd0f4977c6b012
         # Your fork's main branch: v2.2.3 plus all Tandem patches (incl. patch 7 and the Remote input).
-        # Pinned (Dec 23): branch dual-mode-test, reporting module version 2.4.0. Change the hash to take a newer module,
+        # Pinned (Dec 24): branch dual-mode-test, reporting module version 2.4.1. Change the hash to take a newer module,
         # and raise the version in include/zmk/status_advertisement.h with every firmware release.
         - name: prospector-zmk-module
           remote: tandem
-          revision: 7f1abeafcccc25d1b9ad5ebe3483b2fce98b0b45
+          revision: d041265d3db18280f900f2a30a8fd9e279291ffa
           path: modules/prospector-zmk-module
     self:
         path: config

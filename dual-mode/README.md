@@ -1,6 +1,6 @@
 # Dongle and no-dongle switching (test branch)
 
-The left half holds two firmwares and a small starter that picks one. Release 2.4.0 was built from this branch by hand.
+The left half holds two firmwares and a small starter that picks one. 2.4.1 was built from this branch by hand.
 
 1. `west update`, then in the zmk-dual-mode folder: `git apply ../config-repo/dual-mode/layout.patch`. It moves 28 KB from the dongle-mode image to the no-dongle image, which is too big otherwise.
 2. Build every entry in build.yaml. The two `nano_eyeslash_left_dual_*` files are parts, they do not start on their own.
