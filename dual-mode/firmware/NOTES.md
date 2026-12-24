@@ -12,6 +12,8 @@ One keyboard that runs with or without the dongle. Hold B on the System layer fo
 
 Later updates: the three plain files, pairings stay.
 
+**New in 2.3.1:** if one part was reset or replaced and the others were not, 2.3.0 connected and showed batteries but passed no keys. The parts now notice and pair again by themselves. From 2.3.0: put the three plain files on, nothing to reset.
+
 **Dongle lost:** hold the left half's top left corner key while switching it on.
 
 Without the dongle, keep it unplugged, or the right half may join the wrong one.
