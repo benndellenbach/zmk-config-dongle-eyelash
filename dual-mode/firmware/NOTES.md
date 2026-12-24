@@ -12,6 +12,8 @@ One keyboard that runs with or without the dongle. Hold B on the System layer fo
 
 Later updates: the three plain files, pairings stay.
 
+**New in 2.4.2:** the dongle can stay plugged in while you use Bluetooth only: it now lets the right half go while the left half runs the keyboard. Before, the two halves could end up typing in different places. Devices can be unpaired from Tandem 0.8.7. The dongle is called Eyelash everywhere (it was Corne_Dongle in Bluetooth lists). Update the dongle and the left half; the right half is the same file.
+
 **New in 2.4.1:** pairing from Tandem (0.8.6: Keyboard, Board settings) also works for a phone that was paired before. Update the dongle and the left half; the right half is the same file as 2.4.0.
 
 **New in 2.4.0:** a fourth Bluetooth slot kept for the phone, so three are free for computers. Pair it from Tandem 0.8.4: open Remote and tap Pair within 2 minutes of plugging the dongle in (or switching the left half on). The left half can now also have its keys changed live, like the dongle. The right half is the same file as 2.3.1.
@@ -19,7 +21,5 @@ Later updates: the three plain files, pairings stay.
 **New in 2.3.1:** if one part was reset or replaced and the others were not, 2.3.0 connected and showed batteries but passed no keys. The parts now notice and pair again by themselves. From 2.3.0: put the three plain files on, nothing to reset.
 
 **Dongle lost:** hold the left half's top left corner key while switching it on.
-
-Without the dongle, keep it unplugged, or the right half may join the wrong one.
 
 Built from branch dual-mode-test. Uses zmk-dual-mode (appleboblin, russwinch) and zmk-multi-dongle (kristijanribaric), both MIT.
