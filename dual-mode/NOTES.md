@@ -9,7 +9,7 @@
 4. Pair **Eyelash Direct** with your computer and phone. Pair the phone with the dongle again.
 
 **New in 2.4.3**
-- The keyboard tells Tandem what it can do, so Tandem 0.8.8 only shows what works.
+- The keyboard tells Tandem what it can do, so Tandem 0.8.8 or newer only shows what works.
 - Clearer names in Bluetooth lists: Eyelash Dongle and Eyelash Direct (were Eyelash and Eyelash solo). Pairings stay; a device may keep showing the old name until you pair it again.
 - Modifiers: two neighbouring home row keys on both hands, the holds on single keys are gone. Three keys (A S D, or K L ;) are Ctrl and Shift together. A fast roll no longer triggers them.
 - Fn layer is for editing now: delete keys, delete word, comment, command palette, terminal, undo to redo. It opens a little sooner. Mouse layer: Esc, Enter and Delete beside Shift and Ctrl.
