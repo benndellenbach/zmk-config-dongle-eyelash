@@ -15,19 +15,19 @@ layers:
   - P
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - {t: A, h: Win}
-  - {t: S, h: Alt}
-  - {t: D, h: Shift}
-  - {t: F, h: Ctrl}
+  - A
+  - S
+  - D
+  - F
   - G
   - $$mdi:arrow-left-bold$$
   - $$mdi:keyboard-return$$
   - $$mdi:arrow-right-bold$$
   - H
-  - {t: J, h: Ctrl}
-  - {t: K, h: Shift}
-  - {t: L, h: Alt}
-  - {t: ;, h: Win}
+  - J
+  - K
+  - L
+  - {t: ;, s: ':'}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - Z
@@ -64,19 +64,19 @@ layers:
   - {t: ;, h: ':'}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - {t: A, h: Win}
-  - {t: R, h: Alt}
-  - {t: S, h: Shift}
-  - {t: T, h: Ctrl}
+  - A
+  - R
+  - S
+  - T
   - G
   - $$mdi:arrow-left-bold$$
   - $$mdi:keyboard-return$$
   - $$mdi:arrow-right-bold$$
   - M
-  - {t: N, h: Ctrl}
-  - {t: E, h: Shift}
-  - {t: I, h: Alt}
-  - {t: O, h: Win}
+  - N
+  - E
+  - I
+  - O
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - Z
@@ -113,11 +113,11 @@ layers:
   - $$mdi:pan-up$$
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  - LGUI
-  - $$mdi:apple-keyboard-option$$
+  - $$mdi:keyboard-esc$$
+  - $$mdi:keyboard-return$$
   - LSHFT
   - $$mdi:apple-keyboard-control$$
-  - Next match
+  - $$mdi:backspace-reverse-outline$$
   - $$mdi:pan-left$$
   - $$mdi:mouse-scroll-wheel$$
   - $$mdi:pan-right$$
@@ -147,7 +147,7 @@ layers:
   - $$mdi:mouse-right-click-outline$$
   - $$mdi:mouse-left-click-outline$$
   - Precision Mouse
-  Shortcuts and Function:
+  Editing and Shortcuts:
   - {t: '$$mdi:transfer$$', type: trans}
   - Reopen tab
   - Close tab
@@ -159,7 +159,7 @@ layers:
   - $$mdi:home-outline$$
   - $$mdi:arrow-up-bold$$
   - $$mdi:page-last$$
-  - $$mdi:volume-high$$
+  - {t: '$$mdi:backspace$$', type: backspace}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - LGUI
@@ -167,28 +167,28 @@ layers:
   - LSHFT
   - $$mdi:apple-keyboard-control$$
   - Switcher
-  - Prev tab
+  - $$mdi:skip-previous$$
   - $$mdi:keyboard-return$$
-  - Next tab
+  - $$mdi:skip-next$$
   - $$mdi:page-previous-outline$$
   - $$mdi:arrow-left-bold$$
   - $$mdi:arrow-down-bold$$
   - $$mdi:arrow-right-bold$$
-  - $$mdi:volume-low$$
+  - $$mdi:backspace-reverse-outline$$
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  - Clipboard
-  - Address
-  - Commands
-  - Quick open
-  - Terminal
+  - Undo
+  - Cut
+  - Copy
+  - {t: Paste, h: Clipboard}
+  - Redo
   - $$mdi:volume-off$$
   - $$mdi:page-previous-outline$$
-  - $$mdi:skip-previous$$
-  - $$mdi:play-pause$$
-  - $$mdi:skip-next$$
-  - $$mdi:volume-off$$
-  - {t: '$$mdi:transfer$$', type: trans}
+  - Del word
+  - Del next
+  - Comment
+  - Commands
+  - Terminal
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
@@ -350,7 +350,7 @@ layers:
   - $$mdi:bluetooth$$
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - BT next
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
   - RGB TOG
   - {t: Effect, s: back}
   - {t: Hue, s: back}
@@ -362,10 +362,10 @@ layers:
   - BT 2
   - BT 3
   - LSHFT
+  - Phone
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - $$mdi:usb$$
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - $$mdi:bluetooth$$
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
   - Base
   - Clmk
   - Game
@@ -376,10 +376,10 @@ layers:
   - {t: BT clear, h: hold 1.5s}
   - {t: '$$mdi:broadcast$$', h: app}
   - {t: '$$mdi:usb-flash-drive$$', h: dongle 1.5s}
-  - Studio
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:swap-horizontal$$', h: mode 1.5s}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - BT prev
+  - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - $$mdi:power-sleep$$
@@ -524,6 +524,12 @@ combos:
 - p: [43, 46]
   k: {t: '$$mdi:mouse$$', h: lock}
   l: [QWERTY Typing, Colemak DH Typing, Mouse and Scroll]
+- p: [14, 15, 16]
+  k: Ctrl Shift
+  l: [QWERTY Typing, Colemak DH Typing]
+- p: [24, 25, 26]
+  k: Ctrl Shift
+  l: [QWERTY Typing, Colemak DH Typing]
 - p: [14, 15]
   k: $$mdi:apple-keyboard-control$$
   l: [QWERTY Typing, Colemak DH Typing]
