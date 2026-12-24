@@ -1,10 +1,94 @@
 name: Build ZMK firmware
-on: [workflow_dispatch]
-
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+# Builds every part and packs the left half (two firmwares and a small starter in one file, see
+# dual-mode/README.md). The result is one download, "firmware", with the files ready to flash.
+on:
+  workflow_dispatch:
+  workflow_call:
 
 jobs:
   build:
-    # Same commit as the zmk revision in config/west.yml. Change both together.
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@4de313367288aad5aeaa1243890e40dc813f7008
+    runs-on: ubuntu-latest
+    container:
+      image: zmkfirmware/zmk-build-arm:4.1
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: West workspace
+        run: |
+          set -euo pipefail
+          ws="$RUNNER_TEMP/ws"; mkdir -p "$ws"; cp -r config "$ws/config"
+          echo "WS=$ws" >> "$GITHUB_ENV"
+
+      - uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: |
+            ${{ env.WS }}/modules
+            ${{ env.WS }}/zephyr
+            ${{ env.WS }}/zmk
+          key: west-${{ hashFiles('config/west.yml') }}
+
+      - name: Get ZMK and the modules
+        run: |
+          set -euo pipefail
+          cd "$WS"
+          west init -l config
+          west update --fetch-opt=--filter=tree:0
+          west zephyr-export
+          # More room for the no-dongle firmware on the left half.
+          git -C zmk-dual-mode checkout -q -- .
+          git -C zmk-dual-mode apply "$GITHUB_WORKSPACE/dual-mode/layout.patch"
+
+      - name: Python packages
+        run: python3 -c "import yaml, intelhex" 2>/dev/null || python3 -m pip install -q --break-system-packages pyyaml intelhex || (apt-get update -qq && apt-get install -y -qq python3-yaml python3-intelhex)
+
+      - name: Build every part in build.yaml
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory '*'
+          cd "$WS"
+          python3 - "$GITHUB_WORKSPACE" <<'PY'
+          import os, shlex, subprocess, sys, yaml
+          repo, ws = sys.argv[1], os.environ["WS"]
+          projects = yaml.safe_load(open(f"{ws}/config/west.yml"))["manifest"]["projects"]
+          modules = [repo] + [f"{ws}/{p.get('path', p['name'])}" for p in projects if p["name"] != "zmk"]
+          for e in yaml.safe_load(open(f"{repo}/build.yaml"))["include"]:
+              name = e["artifact-name"]
+              cmd = ["west", "build", "-p", "-s", "zmk/app", "-d", f"build/{name}", "-b", e["board"]]
+              if e.get("snippet"):
+                  cmd += ["-S", e["snippet"]]
+              cmd += ["--", "-DSHIELD=" + e["shield"].replace(" ", ";"), f"-DZMK_CONFIG={ws}/config", "-DZMK_EXTRA_MODULES=" + ";".join(modules)]
+              cmd += shlex.split(e.get("cmake-args", ""))
+              print(f"::group::{name}", flush=True)
+              subprocess.run(cmd, check=True)
+              print("::endgroup::", flush=True)
+          PY
+
+      - name: Pack the left half and collect the files
+        run: |
+          set -euo pipefail
+          cd "$WS"; dm="$WS/zmk-dual-mode"; out="$GITHUB_WORKSPACE/out"; mkdir -p "$out" pack
+          sdk="${ZEPHYR_SDK_INSTALL_DIR:-$(ls -d /opt/zephyr-sdk-* | head -1)}"
+          bash "$dm/scripts/build_stub.sh" "$sdk/arm-zephyr-eabi/bin/arm-zephyr-eabi" "$dm" pack/stub nice_nano
+          python3 "$dm/scripts/pack.py" --board nice_nano --name left --stub pack/stub/stub.hex \
+            --central build/nano_eyeslash_left_dual_central/zephyr/zmk.hex \
+            --peripheral build/nano_eyeslash_left_dual_peripheral/zephyr/zmk.hex \
+            --work-dir pack/work --out-dir pack/fw
+          cp pack/fw/left.uf2 "$out/nano_eyeslash_left.uf2"
+          cp pack/fw/left_init.uf2 "$out/nano_eyeslash_left_first_install.uf2"
+          for n in xiao_eyeslash_dongle nano_eyeslash_right nano_reset_right_only xiao_reset_settings; do
+            cp "build/$n/zephyr/zmk.uf2" "$out/$n.uf2"
+          done
+          # The version the keyboard will report, for the release to compare with its tag.
+          sed -nE 's/^#define PROSPECTOR_MODULE_VERSION_(MAJOR|MINOR|PATCH) +([0-9]+).*/\2/p' \
+            modules/prospector-zmk-module/include/zmk/status_advertisement.h | paste -sd. > "$out/VERSION"
+          cd "$out"; sha256sum *.uf2 | tee SHA256SUMS; cat VERSION
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: out
+          if-no-files-found: error

@@ -4,10 +4,21 @@ manifest:
           url-base: https://github.com/zmkfirmware
         - name: m165437
           url-base: https://github.com/M165437
-        # Your fork (benndellenbach/prospector-zmk-module), with the Tandem patches.
         - name: tandem
           url-base: https://github.com/benndellenbach
+        - name: russwinch
+          url-base: https://github.com/russwinch
+        - name: kristijanribaric
+          url-base: https://github.com/kristijanribaric
     projects:
+        # Dongle and no-dongle switching (MIT). Needs dual-mode/layout.patch, see dual-mode/README.md
+        - name: zmk-dual-mode
+          remote: russwinch
+          revision: cd9e1bca6ac664e8968494b1e97db0ffaf173325
+        # Lets the right half stay paired with the dongle and the left half (MIT)
+        - name: zmk-multi-dongle
+          remote: kristijanribaric
+          revision: 2795890071767f8e6f3a0ebdc51dac33e5a6c903
         # ZMK main (Zephyr 4.1), pinned to commit 4de3133 from Nov 14, 2026.
         # Same commit as .github/workflows/build.yml. Change both together.
         - name: zmk
@@ -18,12 +29,11 @@ manifest:
         - name: nice-view-gem
           remote: m165437
           revision: 0a50fe209d929c916c5664c6affd0f4977c6b012
-        # Your fork's main branch: v2.2.3 plus all Tandem patches (incl. patch 7 and the Remote input).
-        # Pinned (Dec 17): commit d3628b4, reporting module version 2.2.7. Change the hash to take a newer module,
-        # and raise the version in include/zmk/status_advertisement.h with every firmware release.
+        # The Tandem module (fork of t-ogura/prospector-zmk-module), branch dual-mode-test, version 2.4.3.
+        # Raise the version in include/zmk/status_advertisement.h with every firmware release.
         - name: prospector-zmk-module
           remote: tandem
-          revision: d3628b46617140bbe15be3d85a684f0e2e341842
+          revision: d5e19286102a70ec62b81fbc2b076f641267a46b
           path: modules/prospector-zmk-module
     self:
         path: config

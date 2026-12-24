@@ -377,7 +377,7 @@ layers:
   - {t: '$$mdi:broadcast$$', h: app}
   - {t: '$$mdi:usb-flash-drive$$', h: dongle 1.5s}
   - Studio
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - {t: '$$mdi:swap-horizontal$$', h: mode 1.5s}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - BT prev
   - {t: '$$mdi:minus-circle-outline$$', type: none}
