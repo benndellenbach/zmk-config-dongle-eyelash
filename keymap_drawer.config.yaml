@@ -90,16 +90,14 @@ parse_config:
     "&kp LC(TAB)": Next tab
     "&kp LC(T)": New tab
     "&kp LC(LA(TAB))": Switcher
-    "&kp LG(V)": Clipboard
-    "&kp LC(L)": Address
     "&kp LC(LS(P))": Commands
-    "&kp LC(P)": Quick open
+    "&kp LC(BSPC)": Del word
+    "&kp LC(DEL)": Del next
     "&kp LC(GRAVE)": Terminal
     "&kp LC(A)": Select all
     "&kp LC(S)": Save
     "&kp LC(F)": Find
     "&kp LC(FSLH)": Comment
-    "&kp LC(D)": Next match
     "&kp LG(LS(S))": Snip
     "&kp LC(Z)": Undo
     "&kp LC(X)": Cut

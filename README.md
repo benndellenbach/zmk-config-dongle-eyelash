@@ -45,7 +45,7 @@ A keymap change needs the dongle and the left half reflashed, because each mode 
 | 0 | Base | Default: 5-column QWERTY. System + H comes back here |
 | 1 | Clmk | System + J switches to Colemak-DH (System + H for QWERTY) |
 | 2 | Mous | Hold either Space; clicks on both thumb clusters (inner = right click, middle = left click); T = Snipping Tool (Win+Shift+S); knob scrolls. **Lock:** press both Spaces together (or System + L); press both left clicks together to unlock |
-| 3 | Fn | Hold right inner thumb (tap = one-shot Shift): WASD-style arrows, paging, media; browser and editor navigation on the left; knob = Tab / Shift+Tab |
+| 3 | Fn | Hold right inner thumb (tap = one-shot Shift): arrows, paging and deleting on the right; browser tabs, modifiers and undo to redo on the left; knob = Tab / Shift+Tab |
 | 4 | Game | System + K; centre key returns to Base |
 | 5 | Num | Hold left inner thumb (tap = Enter); knob zooms |
 | 6 | Sym | Hold left outer thumb (Tab): brackets and punctuation on the left, shifted numbers on the right |
@@ -73,17 +73,21 @@ Hold both inner thumbs (Num + Fn). Connections on the left hand, modes on the ri
 
 ## Shortcuts (Windows)
 
-**Fn layer, left hand** (hold right inner thumb). Home row stays Win / Alt / Shift / Ctrl.
+**Fn layer** (hold right inner thumb), for moving through text and editing it.
 
-| Q | W | E | R | T |
+| Left | | | | |
 |---|---|---|---|---|
-| Reopen tab (Ctrl+Shift+T) | Close tab (Ctrl+W) | Prev tab (Ctrl+Shift+Tab) | Next tab (Ctrl+Tab) | New tab (Ctrl+T) |
+| Reopen tab (Ctrl+Shift+T) | Close tab (Ctrl+W) | Prev tab | Next tab | New tab (Ctrl+T) |
+| Win | Alt | Shift | Ctrl | App switcher (Ctrl+Alt+Tab; pick with the arrows, Enter) |
+| Undo | Cut | Copy | Paste | Redo |
 
-G: app switcher (Ctrl+Alt+Tab; pick with the Fn arrows, Enter to open)
-
-| Z | X | C | V | B |
+| Right | | | | |
 |---|---|---|---|---|
-| Clipboard history (Win+V) | Address bar (Ctrl+L) | Command palette (Ctrl+Shift+P) | Quick open (Ctrl+P) | Terminal (Ctrl+`) |
+| Page Up | Home | Up | End | Backspace |
+| Page Down | Left | Down | Right | Delete |
+| Delete word left | Delete word right | Comment on/off (Ctrl+/) | Command palette (Ctrl+Shift+P) | Terminal (Ctrl+`) |
+
+Shift + arrows selects, Ctrl + arrows jumps a word. The last three keys are for VS Code and similar editors.
 
 **Mouse layer, left hand** (hold either Space):
 
@@ -91,7 +95,7 @@ G: app switcher (Ctrl+Alt+Tab; pick with the Fn arrows, Enter to open)
 |---|---|---|---|---|
 | Select all (Ctrl+A) | Save (Ctrl+S) | Find (Ctrl+F) | Toggle comment (Ctrl+/) | Snip (Win+Shift+S) |
 
-G: next match / add cursor (Ctrl+D). Bottom row: Undo, Cut, Copy, Paste, Redo.
+Home row: Esc, Enter, Shift, Ctrl, Delete (Shift and Ctrl for clicks). Bottom row: Undo, Cut, Copy, Paste, Redo.
 
 **Paste key (V):** tap = Ctrl+V, hold = clipboard history (Win+V), Shift (D) + tap = paste without formatting (Ctrl+Shift+V).
 
@@ -107,7 +111,7 @@ Two neighbouring home row keys pressed together, the same on both hands. Single 
 | Win | A + F | ; + J |
 | Ctrl + Shift | A + S + D | ; + L + K |
 
-They wait for 100 ms without typing, so a fast roll stays letters. For other pairs, such as Ctrl + Alt, press both, or use one hand for each. On Clmk they are in the same places. The Fn and Mouse layers have the modifiers on single keys.
+They wait for 100 ms without typing, so a fast roll stays letters. For other pairs, such as Ctrl + Alt, press both, or use one hand for each. On Clmk they are in the same places. The Fn layer has all four on single keys, the Mouse layer Shift and Ctrl.
 
 On QWERTY the `;` key doesn't hold for `:`. Use Num or Sym (right pinky, home row) for `:`.
 
@@ -142,7 +146,7 @@ The 5-way switch works on every layer without holding anything extra.
 |---|---|---|---|---|
 | Base, Clmk | Arrows | Arrows | Enter | Play/Pause |
 | Mouse | Scroll | Scroll sideways | Middle click | Play/Pause |
-| Fn | Page Up / Down | Previous / next tab | Enter | Mute |
+| Fn | Page Up / Down | Previous / next track | Enter | Mute |
 | Num, Sym | Arrows | Arrows | Enter | Mute |
 | Game | Arrows | Arrows | Enter | Back to typing |
 | GmFn | Volume up / down | Previous / next track | Play/Pause | Back to typing |

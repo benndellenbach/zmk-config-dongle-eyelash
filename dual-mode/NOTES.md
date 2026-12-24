@@ -11,6 +11,7 @@
 **New in 2.4.3**
 - The keyboard tells Tandem what it can do, so Tandem 0.8.8 only shows what works.
 - Modifiers: two neighbouring home row keys on both hands, the holds on single keys are gone. Three keys (A S D, or K L ;) are Ctrl and Shift together. A fast roll no longer triggers them.
+- Fn layer is for editing now: delete keys, delete word, comment, command palette, terminal, undo to redo. It opens a little sooner. Mouse layer: Esc, Enter and Delete beside Shift and Ctrl.
 - System layer: G is the phone. The 5-way switch and V are free.
 
 **Dongle lost:** hold the left half's top left corner key while switching it on.
