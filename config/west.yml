@@ -4,7 +4,6 @@ manifest:
           url-base: https://github.com/zmkfirmware
         - name: m165437
           url-base: https://github.com/M165437
-        # Your fork (benndellenbach/prospector-zmk-module), with the Tandem patches.
         - name: tandem
           url-base: https://github.com/benndellenbach
         - name: russwinch
@@ -30,12 +29,11 @@ manifest:
         - name: nice-view-gem
           remote: m165437
           revision: 0a50fe209d929c916c5664c6affd0f4977c6b012
-        # Your fork's main branch: v2.2.3 plus all Tandem patches (incl. patch 7 and the Remote input).
-        # Pinned (Dec 24): branch dual-mode-test, reporting module version 2.4.2. Change the hash to take a newer module,
-        # and raise the version in include/zmk/status_advertisement.h with every firmware release.
+        # The Tandem module (fork of t-ogura/prospector-zmk-module), branch dual-mode-test, version 2.4.3.
+        # Raise the version in include/zmk/status_advertisement.h with every firmware release.
         - name: prospector-zmk-module
           remote: tandem
-          revision: 46e687b26b5d557ce2303c2e31963363e5f1a1a8
+          revision: d5e19286102a70ec62b81fbc2b076f641267a46b
           path: modules/prospector-zmk-module
     self:
         path: config

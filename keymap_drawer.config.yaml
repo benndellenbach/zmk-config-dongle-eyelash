@@ -59,16 +59,18 @@ parse_config:
     "&lt 5 RETURN":
       tap: $$mdi:keyboard-return$$
       hold: Num
-    "&ht_num_sk 3 LSHFT":
+    "&ht_fn_sk 3 LSHFT":
       tap: 1× shift
       hold: Fn
+
+    "&kp LS(LCTRL)": Ctrl Shift
+    "&kp RS(RCTRL)": Ctrl Shift
 
     # System layer: mode keys and connections
     "&to 0": { tap: Base }
     "&to 1": { tap: Clmk }
     "&to 4": { tap: Game }
     "&tog 2": { tap: $$mdi:mouse$$, hold: lock }
-    "&studio_unlock": Studio
     "&rgb_eff": { tap: Effect, shifted: back }
     "&rgb_hue": { tap: Hue, shifted: back }
     "&rgb_sat": { tap: Sat, shifted: back }
@@ -76,8 +78,7 @@ parse_config:
     "&bt BT_SEL 0": BT 1
     "&bt BT_SEL 1": BT 2
     "&bt BT_SEL 2": BT 3
-    "&bt BT_NXT": BT next
-    "&bt BT_PRV": BT prev
+    "&bt BT_SEL 3": Phone
     "&out OUT_USB": $$mdi:usb$$
     "&out OUT_BLE": $$mdi:bluetooth$$
     "&out OUT_TOG": USB BT
@@ -110,23 +111,6 @@ parse_config:
     "&td_gfn":
       tap: 2× lock
       hold: GmFn
-
-    # Home row mods
-    "&hml LGUI A": { tap: "A", hold: Win }
-    "&hml LALT S": { tap: "S", hold: Alt }
-    "&hml LSHFT D": { tap: "D", hold: Shift }
-    "&hml LCTRL F": { tap: "F", hold: Ctrl }
-    "&hml LALT R": { tap: "R", hold: Alt }
-    "&hml LSHFT S": { tap: "S", hold: Shift }
-    "&hml LCTRL T": { tap: "T", hold: Ctrl }
-    "&hmr RCTRL J": { tap: "J", hold: Ctrl }
-    "&hmr RSHFT K": { tap: "K", hold: Shift }
-    "&hmr LALT L": { tap: "L", hold: Alt }
-    "&hmr LGUI SEMI": { tap: ";", hold: Win }
-    "&hmr RCTRL N": { tap: "N", hold: Ctrl }
-    "&hmr RSHFT E": { tap: "E", hold: Shift }
-    "&hmr LALT I": { tap: "I", hold: Alt }
-    "&hmr LGUI O": { tap: "O", hold: Win }
 
     # Hold-for-symbol keys
     "&ht_sym COLON SEMI": { tap: ";", hold: ":" }   # ColemakDH top row only

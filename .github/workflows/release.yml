@@ -1,37 +1,45 @@
 name: Release dongle firmware
-# Test branch dual-mode-test only. Publishes the checked files in dual-mode/firmware as a test
-# release (pre-release), so Tandem's "Update firmware" page can fetch them. Nothing is rebuilt here:
-# the left half needs an extra packing step, see dual-mode/README.md.
-# Run it by hand from the Actions tab with this branch picked in "Use workflow from".
+# Builds this branch, packs the left half and publishes the files as a release, so Tandem's "Update
+# firmware" page can fetch them. Run it by hand from the Actions tab with the branch picked in "Use
+# workflow from". Runs from other branches than main are always test releases.
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (the version the dongle reports)"
+        description: "Release tag (the version the keyboard reports)"
         required: true
-        default: "2.4.2"
+        default: "2.4.3"
       prerelease:
-        description: "Always published as a test build from this branch"
+        description: "Test build (pre-release)"
         type: boolean
         default: true
 
 jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
   release:
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Files are the checked ones
-        run: cd dual-mode/firmware && sha256sum -c SHA256SUMS
-      - name: Publish test release
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: fw
+      - name: The files are whole and report this version
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          cd fw && sha256sum -c SHA256SUMS
+          [ "$(cat VERSION)" = "$TAG" ] || { echo "The firmware reports $(cat VERSION), not $TAG"; exit 1; }
+      - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
+          TEST: ${{ inputs.prerelease || github.ref_name != 'main' }}
         run: |
-          gh release create "$TAG" dual-mode/firmware/*.uf2 \
-            --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" \
-            --title "Firmware $TAG (dongle switch test)" \
-            --notes-file dual-mode/firmware/NOTES.md \
-            --prerelease
+          gh release create "$TAG" fw/*.uf2 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Firmware $TAG" --notes-file dual-mode/NOTES.md $([ "$TEST" = true ] && echo --prerelease)

@@ -1,25 +1,9 @@
-# This file generates the GitHub Actions matrix.
-# For simple board + shield combinations, add them to the top level board and
-# shield arrays, for more control, add individual board + shield combinations
-# to the `include` property. You can also use the `cmake-args` property to
-# pass flags to the build command, `snippet` to add a Zephyr snippet, and
-# `artifact-name` to assign a name to distinguish build outputs from each other:
-#
-# board: [ "nice_nano//zmk" ]
-# shield: [ "corne_left", "corne_right" ]
-# include:
-#   - board: nice_nano//zmk
-#     shield: corne_left
-#     snippet: studio-rpc-usb-uart
-#     cmake-args: -DCONFIG_ZMK_STUDIO=y
-#     artifact-name: corne_left_with_studio
-#
-# ZMK main board names (Zephyr 4.1):
-#   seeeduino_xiao_ble  ->  xiao_ble//zmk
-#   nice_nano_v2        ->  nice_nano//zmk   (nice!nano v2 is the default revision)
+# What GitHub builds. "Build ZMK firmware" also packs the two left half images into one file,
+# see dual-mode/README.md. File names keep the old eyeslash spelling: the keymap picture and the
+# Tandem keymap import look for them.
 ---
 include:
-  # Eyeslash Corne with XIAO BLE dongle (no screen)
+  # Eyelash Corne: XIAO dongle, left half (two images), right half
 
   - board: xiao_ble//zmk
     shield: eyeslash_corne_central_dongle
@@ -39,10 +23,10 @@ include:
     shield: eyeslash_corne_peripheral_right nice_view_adapter nice_view_gem
     artifact-name: nano_eyeslash_right
 
-  # reset_settings
+  # Clearing. Right half only: on the left half this would erase one of its two firmwares' settings
   - board: nice_nano//zmk
     shield: settings_reset
-    artifact-name: nano_reset_settings
+    artifact-name: nano_reset_right_only
 
   - board: xiao_ble//zmk
     shield: settings_reset

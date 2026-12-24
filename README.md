@@ -1,4 +1,4 @@
-# ZMK config: Eyelash Corne, 5-column trainer (XIAO BLE dongle)
+# ZMK config: Eyelash Corne, 5-column trainer
 
 ![keymap](keymap-drawer/eyeslash_corne.svg)
 
@@ -17,7 +17,7 @@ Switch with System + B (hold 1.5 s) or in Tandem. Dongle lost: hold the top left
 
 ## Firmware files
 
-Ready to flash, in [`dual-mode/firmware`](dual-mode/firmware). The left half holds both modes and needs an extra packing step, so these are not the files from the Build action. See [`dual-mode/README.md`](dual-mode/README.md).
+On the [Releases page](https://github.com/benndellenbach/zmk-config-dongle-eyelash/releases), or as one download from the "Build ZMK firmware" action. The left half holds both modes in one file; the action packs it. See [`dual-mode/README.md`](dual-mode/README.md). File names keep the old "eyeslash" spelling, because the keymap picture and Tandem look for it.
 
 | File | Flash to |
 |---|---|
@@ -64,11 +64,11 @@ Hold both inner thumbs (Num + Fn). Connections on the left hand, modes on the ri
 | | Left hand | Right hand |
 |---|---|---|
 | Top | Q USB, W swap USB / Bluetooth, E Bluetooth | RGB on/off, effect, hue, saturation, speed (Y U I O P); hold Shift (F, left hand) to go the other way |
-| Home | A S D = Bluetooth profiles 1, 2, 3; F = Shift (reverses the RGB keys and the knob) | H Base, J Colemak, K Game, L Mouse lock |
-| Bottom | Z clear current profile (hold 1.5 s), V Studio unlock, B switch dongle / Bluetooth mode (hold 1.5 s) | `,` sleep the PC (Win+X, U, S; Windows only, tap), `.` reset, `/` bootloader (hold 1.5 s each) |
+| Home | A S D = Bluetooth profiles 1, 2, 3; F = Shift (reverses the RGB keys and the knob); G = the phone | H Base, J Colemak, K Game, L Mouse lock |
+| Bottom | Z clear current profile (hold 1.5 s), X restart the phone broadcast, C reset the dongle (hold 1.5 s), B switch dongle / Bluetooth mode (hold 1.5 s) | `,` sleep the PC (Win+X, U, S; Windows only, tap), `.` reset, `/` bootloader (hold 1.5 s each) |
 
 - Base, Colemak and Game switch to that layer, so a key always does the same thing. Mouse lock turns the Mouse layer on or off.
-- 5-way switch: up / down = next / previous Bluetooth profile, left / right = USB / Bluetooth output.
+- The profile kept for the phone is paired from Tandem, not with these keys.
 - Knob: RGB brightness; hold Shift (F) and turn for hue. Hue and effect wrap around, saturation, speed and brightness stop at their limits, so hold Shift and tap to come back down.
 
 ## Shortcuts (Windows)
@@ -95,23 +95,26 @@ G: next match / add cursor (Ctrl+D). Bottom row: Undo, Cut, Copy, Paste, Redo.
 
 **Paste key (V):** tap = Ctrl+V, hold = clipboard history (Win+V), Shift (D) + tap = paste without formatting (Ctrl+Shift+V).
 
-## Home row mods (Base and Clmk)
+## Modifiers (Base and Clmk)
 
-Hold a home row key for a modifier, tap it for the letter. Same order as the Fn and Mouse layers.
+Two neighbouring home row keys pressed together, the same on both hands. Single keys are always letters.
 
-| | Pinky | Ring | Middle | Index |
-|---|---|---|---|---|
-| Left (QWERTY / Colemak) | A Win | S / R Alt | D / S Shift | F / T Ctrl |
-| Right (QWERTY / Colemak) | ; / O Win | L / I Alt | K / E Shift | J / N Ctrl |
+| | Left | Right |
+|---|---|---|
+| Ctrl | A + S | ; + L |
+| Shift (double-tap for Caps Word) | S + D | L + K |
+| Alt | D + F | K + J |
+| Win | A + F | ; + J |
+| Ctrl + Shift | A + S + D | ; + L + K |
 
-Timeless settings: a hold only becomes a modifier when the next key is on the other hand (or a thumb, the knob push or the 5-way switch), and never right after typing. Same-hand shortcuts like Ctrl+A use the opposite hand's mod, or the Mouse and Fn layer mods. Tap then hold quickly to repeat a letter.
+They wait for 100 ms without typing, so a fast roll stays letters. For other pairs, such as Ctrl + Alt, press both, or use one hand for each. On Clmk they are in the same places. The Fn and Mouse layers have the modifiers on single keys.
 
 On QWERTY the `;` key doesn't hold for `:`. Use Num or Sym (right pinky, home row) for `:`.
 
 ## Combos (Base and Clmk only)
 
 - **Mouse lock:** both Spaces together (on the Mouse layer, both left clicks together unlocks)
-- **Mod combos (kept for the transition):** A+S Ctrl, S+D Shift (double-tap for Caps Word), D+F Alt, A+F GUI; L+; Ctrl, K+L Shift, J+K Alt, J+; GUI
+- **Modifiers:** see above
 - **Esc:** Q+W
 - **Brackets:** F+G `(`, H+J `)`, R+T `[`, Y+U `]`, V+B `{`, N+M `}`
 - **Others:** O+P `'` (hold for `"`), `.`+`/` `\`, `,`+`.` `|`
@@ -143,7 +146,7 @@ The 5-way switch works on every layer without holding anything extra.
 | Num, Sym | Arrows | Arrows | Enter | Mute |
 | Game | Arrows | Arrows | Enter | Back to typing |
 | GmFn | Volume up / down | Previous / next track | Play/Pause | Back to typing |
-| System | Bluetooth next / previous | USB / Bluetooth output | Nothing | Nothing |
+| System | Nothing | Nothing | Nothing | Nothing |
 
 ## Encoder
 
@@ -161,7 +164,8 @@ Arrows live on the 5-way switch, so the knob is for everything else. Hold a thum
 
 - ZMK main, pinned to 4de3133 (same commit in `config/west.yml` and `.github/workflows/build.yml`)
 - nice-view-gem main, pinned to 0a50fe2 (M165437)
-- prospector-zmk-module v2.2.3 with Tandem patches, branch `tandem-main` of `benndellenbach/prospector-zmk-module` (status broadcast for the Tandem for ZMK phone app; dongle only)
+- The Tandem module, a fork of prospector-zmk-module, pinned in `config/west.yml` (phone broadcast, Remote, phone slot, dongle and split fixes)
+- zmk-dual-mode and zmk-multi-dongle, pinned (dongle and no-dongle switching)
 
 ## Going back to ZMK v0.3
 
