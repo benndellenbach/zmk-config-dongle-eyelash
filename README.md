@@ -10,10 +10,10 @@ My [ZMK](https://github.com/zmkfirmware/zmk) configuration for an Eyelash Corne 
 
 The keyboard runs in two modes from this one repo and one keymap (`config/eyeslash_corne.keymap`):
 
-- **Dongle:** both halves are peripherals and the XIAO dongle is the central, which saves battery on the halves and lets the keyboard type before the OS boots.
-- **Bluetooth:** no dongle, the left half is the central and shows up as "Eyelash solo". A backup for when the dongle is lost or awkward.
+- **Dongle** ("Eyelash Dongle" in Bluetooth lists): both halves are peripherals and the XIAO dongle is the central, which saves battery on the halves and lets the keyboard type before the OS boots.
+- **Direct** ("Eyelash Direct"): no dongle, the left half is the central. A backup for when the dongle is lost or awkward.
 
-Switch with System + B (hold 1.5 s) or in Tandem. Dongle lost: hold the top left corner key while switching the left half on. Unplug the dongle in Bluetooth mode.
+Switch with System + B (hold 1.5 s) or in Tandem. Dongle lost: hold the top left corner key while switching the left half on.
 
 ## Firmware files
 
@@ -65,7 +65,7 @@ Hold both inner thumbs (Num + Fn). Connections on the left hand, modes on the ri
 |---|---|---|
 | Top | Q USB, W swap USB / Bluetooth, E Bluetooth | RGB on/off, effect, hue, saturation, speed (Y U I O P); hold Shift (F, left hand) to go the other way |
 | Home | A S D = Bluetooth profiles 1, 2, 3; F = Shift (reverses the RGB keys and the knob); G = the phone | H Base, J Colemak, K Game, L Mouse lock |
-| Bottom | Z clear current profile (hold 1.5 s), X restart the phone broadcast, C reset the dongle (hold 1.5 s), B switch dongle / Bluetooth mode (hold 1.5 s) | `,` sleep the PC (Win+X, U, S; Windows only, tap), `.` reset, `/` bootloader (hold 1.5 s each) |
+| Bottom | Z clear current profile (hold 1.5 s), X restart the phone broadcast, C reset the dongle (hold 1.5 s), B switch Dongle / Direct (hold 1.5 s) | `,` sleep the PC (Win+X, U, S; Windows only, tap), `.` reset, `/` bootloader (hold 1.5 s each) |
 
 - Base, Colemak and Game switch to that layer, so a key always does the same thing. Mouse lock turns the Mouse layer on or off.
 - The profile kept for the phone is paired from Tandem, not with these keys.

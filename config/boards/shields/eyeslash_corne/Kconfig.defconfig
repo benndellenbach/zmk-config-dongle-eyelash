@@ -1,7 +1,7 @@
 if SHIELD_EYESLASH_CORNE_CENTRAL_DONGLE
 
 config ZMK_KEYBOARD_NAME
-    default "Eyelash"
+    default "Eyelash Dongle"
 
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
