@@ -13,6 +13,8 @@ include:
 
   - board: nice_nano//zmk
     shield: eyeslash_corne_peripheral_left dual_mode_standalone eyelash_no_dongle nice_view_adapter nice_view_gem
+    # Every key type ZMK has, so Tandem can set all of them without the dongle too
+    cmake-args: -DDTS_EXTRA_CPPFLAGS=-DZMK_BEHAVIORS_KEEP_ALL
     artifact-name: nano_eyeslash_left_dual_central
 
   - board: nice_nano//zmk

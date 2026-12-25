@@ -8,7 +8,7 @@ on:
       tag:
         description: "Release tag (the version the keyboard reports)"
         required: true
-        default: "2.4.3"
+        default: "2.5.0"
       prerelease:
         description: "Test build (pre-release)"
         type: boolean
