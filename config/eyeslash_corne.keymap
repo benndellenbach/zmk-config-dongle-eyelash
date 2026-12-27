@@ -616,3 +616,6 @@
         };
     };
 };
+
+// Three empty layers that can be added from Tandem
+#include <tandem/spare_layers.dtsi>
