@@ -2,13 +2,16 @@
 
 Parts: dongle, left
 
-**Updating from 2.6.0 or 2.5.0:** the dongle, then the left half, with the plain files. The right half stays as it is. From an older version: all three. Pairings stay. Keys changed live in ZMK Studio stay on top of the new keymap until you restore the stock settings there.
+**Updating from 2.6.1, 2.6.0 or 2.5.0:** the dongle, then the left half, with the plain files. The right half stays as it is. From an older version: all three. Pairings stay. Keys changed live in ZMK Studio stay on top of the new keymap until you restore the stock settings there.
 
 **First time, in this order, one board at a time**
 1. Dongle: `xiao_reset_settings`, then `xiao_eyeslash_dongle`. Unplug it.
 2. Right half: `nano_reset_right_only`, then `nano_eyeslash_right`.
 3. Left half: `nano_eyeslash_left_first_install`. Never put a reset file on the left half. It needs bootloader 0.7.0 or newer; Tandem checks this.
 4. Pair **Eyelash Direct** with your computer and phone. Pair the phone with the dongle again.
+
+**New in 2.6.2**
+- Fixed: after editing a few times the keyboard no longer answered the phone until it was restarted ("Connecting", "saves when the keyboard answers").
 
 **New in 2.6.1** (needs Tandem 0.12.5)
 - Edit keys on the phone while you type on the computer: typing stays where it is.
