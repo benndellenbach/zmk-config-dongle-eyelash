@@ -1,14 +1,20 @@
 **Eyelash only.** One keyboard that runs with the dongle or, as a backup, without it: **Dongle** and **Direct**. Switch in Tandem (Keyboard, Board settings) or hold B on the System layer for 1.5 seconds.
 
-Parts: dongle, left
+Parts: dongle
 
-**Updating from 2.6.1, 2.6.0 or 2.5.0:** the dongle, then the left half, with the plain files. The right half stays as it is. From an older version: all three. Pairings stay. Keys changed live in ZMK Studio stay on top of the new keymap until you restore the stock settings there.
+**Updating from 2.6.2:** only the dongle, with the plain file. Both halves stay as they are. From 2.6.1, 2.6.0 or 2.5.0: the dongle, then the left half. From an older version: all three. Pairings stay. Keys changed live in ZMK Studio stay on top of the new keymap until you restore the stock settings there.
 
 **First time, in this order, one board at a time**
 1. Dongle: `xiao_reset_settings`, then `xiao_eyeslash_dongle`. Unplug it.
 2. Right half: `nano_reset_right_only`, then `nano_eyeslash_right`.
 3. Left half: `nano_eyeslash_left_first_install`. Never put a reset file on the left half. It needs bootloader 0.7.0 or newer; Tandem checks this.
 4. Pair **Eyelash Direct** with your computer and phone. Pair the phone with the dongle again.
+
+**New in 2.7.0** (test, dongle only)
+- One Bluetooth profile for a computer with two systems, such as Windows and SteamOS. Both stay paired, and after a restart the one that is running connects by itself.
+- To set it up: pair the first system as usual and leave its profile selected. Start the other system, then hold V on the System layer (Num and Fn together) for 1.5 seconds. Within 2 minutes pair **Eyelash Dongle 2** there.
+- Clearing the profile (hold Z) forgets both systems. One computer at a time can have a second system. Direct mode does not have it yet.
+- Going back to 2.6.2 is fine: the first system keeps working.
 
 **New in 2.6.2**
 - Fixed: after editing a few times the keyboard no longer answered the phone until it was restarted ("Connecting", "saves when the keyboard answers").
@@ -35,7 +41,7 @@ Parts: dongle, left
 - Clearer names in Bluetooth lists: Eyelash Dongle and Eyelash Direct (were Eyelash and Eyelash solo). Pairings stay; a device may keep showing the old name until you pair it again.
 - Modifiers: two neighbouring home row keys on both hands, the holds on single keys are gone. Three keys (A S D, or K L ;) are Ctrl and Shift together. A fast roll no longer triggers them.
 - Fn layer is for editing now: delete keys, delete word, comment, command palette, terminal, undo to redo. It opens a little sooner. Mouse layer: Esc, Enter and Delete beside Shift and Ctrl.
-- System layer: G is the phone. The 5-way switch and V are free.
+- System layer: G is the phone. The 5-way switch is free.
 
 **Dongle lost:** hold the left half's top left corner key while switching it on.
 
