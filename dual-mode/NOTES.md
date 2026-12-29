@@ -15,7 +15,7 @@ Parts: dongle
 - Add the second system from Tandem 0.13.0: Keyboard, Devices, the device, Add second system. Or hold V on the System layer (Num and Fn together) for 1.5 seconds with that profile selected. Within 2 minutes pair **Eyelash Dongle B** in the second system. Must be the same computer; another one is sent away again.
 - Tandem shows which system runs, and can forget one of the two. Clearing the profile (hold Z) still forgets both.
 - A second system paired with 2.7.0 stays paired. It keeps the name Eyelash Dongle 2 in that computer's list.
-- Direct mode does not have two systems yet. Going back to 2.7.0 is only for one computer with two systems; with 2.6.2 the first system of each keeps working.
+- Direct mode does not have two systems yet. Before going back to an older version, forget the second systems in Tandem first: it has no room for them.
 
 **New in 2.6.2**
 - Fixed: after editing a few times the keyboard no longer answered the phone until it was restarted ("Connecting", "saves when the keyboard answers").
