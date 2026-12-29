@@ -65,7 +65,7 @@ Hold both inner thumbs (Num + Fn). Connections on the left hand, modes on the ri
 |---|---|---|
 | Top | Q USB, W swap USB / Bluetooth, E Bluetooth | RGB on/off, effect, hue, saturation, speed (Y U I O P); hold Shift (F, left hand) to go the other way |
 | Home | A S D = Bluetooth profiles 1, 2, 3; F = Shift (reverses the RGB keys and the knob); G = the phone | H Base, J Colemak, K Game, L Mouse lock |
-| Bottom | Z clear current profile (hold 1.5 s), X restart the phone broadcast, C reset the dongle (hold 1.5 s), V pair the second system of a dual boot computer (hold 1.5 s, dongle only), B switch Dongle / Direct (hold 1.5 s) | `,` sleep the PC (Win+X, U, S; Windows only, tap), `.` reset, `/` bootloader (hold 1.5 s each) |
+| Bottom | Z clear current profile (hold 1.5 s), X restart the phone broadcast, C reset the dongle (hold 1.5 s), V pair the second system of the dual boot computer in this profile (hold 1.5 s, dongle only), B switch Dongle / Direct (hold 1.5 s) | `,` sleep the PC (Win+X, U, S; Windows only, tap), `.` reset, `/` bootloader (hold 1.5 s each) |
 
 - Base, Colemak and Game switch to that layer, so a key always does the same thing. Mouse lock turns the Mouse layer on or off.
 - The profile kept for the phone is paired from Tandem, not with these keys.

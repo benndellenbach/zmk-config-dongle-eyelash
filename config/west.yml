@@ -29,11 +29,11 @@ manifest:
         - name: nice-view-gem
           remote: m165437
           revision: 0a50fe209d929c916c5664c6affd0f4977c6b012
-        # The Tandem module (fork of t-ogura/prospector-zmk-module), branch firmware-270, version 2.7.0.
+        # The Tandem module (fork of t-ogura/prospector-zmk-module), branch firmware-280, version 2.8.0.
         # Raise the version in include/zmk/status_advertisement.h with every firmware release.
         - name: prospector-zmk-module
           remote: tandem
-          revision: 57de2c023147e8452fcb44fab7ae9ffb94349d34
+          revision: e51281265090bcb9d18f466bb2be85cf819f6f87
           path: modules/prospector-zmk-module
     self:
         path: config

@@ -2,7 +2,7 @@
 
 Parts: dongle
 
-**Updating from 2.6.2:** only the dongle, with the plain file. Both halves stay as they are. From 2.6.1, 2.6.0 or 2.5.0: the dongle, then the left half. From an older version: all three. Pairings stay. Keys changed live in ZMK Studio stay on top of the new keymap until you restore the stock settings there.
+**Updating from 2.7.0 or 2.6.2:** only the dongle, with the plain file. Both halves stay as they are. From 2.6.1, 2.6.0 or 2.5.0: the dongle, then the left half. From an older version: all three. Pairings stay. Keys changed live in ZMK Studio stay on top of the new keymap until you restore the stock settings there.
 
 **First time, in this order, one board at a time**
 1. Dongle: `xiao_reset_settings`, then `xiao_eyeslash_dongle`. Unplug it.
@@ -10,11 +10,12 @@ Parts: dongle
 3. Left half: `nano_eyeslash_left_first_install`. Never put a reset file on the left half. It needs bootloader 0.7.0 or newer; Tandem checks this.
 4. Pair **Eyelash Direct** with your computer and phone. Pair the phone with the dongle again.
 
-**New in 2.7.0** (test, dongle only)
-- One Bluetooth profile for a computer with two systems, such as Windows and SteamOS. Both stay paired, and after a restart the one that is running connects by itself.
-- To set it up: pair the first system as usual and leave its profile selected. Start the other system, then hold V on the System layer (Num and Fn together) for 1.5 seconds. Within 2 minutes pair **Eyelash Dongle 2** there.
-- Clearing the profile (hold Z) forgets both systems. One computer at a time can have a second system. Direct mode does not have it yet.
-- Going back to 2.6.2 is fine: the first system keeps working.
+**New in 2.8.0** (test, dongle only)
+- Every Bluetooth profile can hold a computer with two systems, such as Windows and SteamOS, not only one. Whichever runs connects by itself.
+- Add the second system from Tandem 0.13.0: Keyboard, Devices, the device, Add second system. Or hold V on the System layer (Num and Fn together) for 1.5 seconds with that profile selected. Within 2 minutes pair **Eyelash Dongle B** in the second system. Must be the same computer; another one is sent away again.
+- Tandem shows which system runs, and can forget one of the two. Clearing the profile (hold Z) still forgets both.
+- A second system paired with 2.7.0 stays paired. It keeps the name Eyelash Dongle 2 in that computer's list.
+- Direct mode does not have two systems yet. Going back to 2.7.0 is only for one computer with two systems; with 2.6.2 the first system of each keeps working.
 
 **New in 2.6.2**
 - Fixed: after editing a few times the keyboard no longer answered the phone until it was restarted ("Connecting", "saves when the keyboard answers").
