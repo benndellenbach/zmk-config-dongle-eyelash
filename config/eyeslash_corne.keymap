@@ -186,6 +186,19 @@
             action = <1>;
         };
 
+        // Pair the second system (Windows or SteamOS) of the computer in the selected Bluetooth profile
+        pair_second: pair_second {
+            compatible = "zmk,behavior-tandem-reset";
+            #binding-cells = <0>;
+            action = <2>;
+        };
+
+        pair_second_once: pair_second_once {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings = <&pair_second>;
+        };
+
         dongle_reset_once: dongle_reset_once {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
@@ -230,6 +243,14 @@
             flavor = "tap-preferred";
             tapping-term-ms = <1500>;
             bindings = <&bt_clr_once>, <&do_nothing>;
+        };
+
+        hold_pair_second: hold_pair_second {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <1500>;
+            bindings = <&pair_second_once>, <&do_nothing>;
         };
 
         hold_reset: hold_reset {
@@ -572,7 +593,8 @@
         // hold Z for 1.5 seconds to clear the current profile; tap X to restart the phone app broadcast;
         // hold C for 1.5 seconds to reset the part that runs the keyboard (the dongle, or the left half
         // without it); hold B for 1.5 seconds to switch between dongle and no-dongle.
-        // V and the 5-way switch are free.
+        // hold V for 1.5 seconds to pair the second system of a dual boot computer (dongle only).
+        // The 5-way switch is free.
         // Right: RGB on the top row (brightness on the knob). Hold F (Shift) with an RGB key or the knob to go the other way (knob plus Shift is hue); Base, Colemak, Game and Mouse lock on H J K L.
         // Base, Colemak and Game switch to that layer; Mouse lock turns the Mouse layer on or off.
         // The comma key sleeps the PC (Win+X, U, S; Windows only), next to reset and bootloader.
@@ -584,7 +606,7 @@
             bindings = <
 &none  &out OUT_USB      &out OUT_TOG  &out OUT_BLE  &none           &none                         &none                         &rgb_ug RGB_TOG  &rgb_eff        &rgb_hue        &rgb_sat        &rgb_spd        &none
 &none  &bt BT_SEL 0      &bt BT_SEL 1  &bt BT_SEL 2  &kp LSHFT       &bt BT_SEL 3    &none         &none         &none           &to BASE         &to CDH          &to GAME         &tog MOUSE       &none            &none
-&none  &hold_bt_clr 0 0  &bcast_restart  &hold_dongle_reset 0 0  &none           &hold_dual_mode 0 0           &none                       &none           &none            &none            &sleep_pc        &hold_reset 0 0  &hold_boot 0 0   &none
+&none  &hold_bt_clr 0 0  &bcast_restart  &hold_dongle_reset 0 0  &hold_pair_second 0 0  &hold_dual_mode 0 0           &none                       &none           &none            &none            &sleep_pc        &hold_reset 0 0  &hold_boot 0 0   &none
                                    &trans  &trans  &trans      &trans  &trans  &trans
             >;
 
@@ -616,3 +638,6 @@
         };
     };
 };
+
+// Three empty layers that can be added from Tandem
+#include <tandem/spare_layers.dtsi>
